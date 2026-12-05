@@ -150,8 +150,12 @@ static bool allocate()
     cwDec->onChar = onChar;
     rttyDec->onChar = onChar;
     navDec->onChar = onChar;
-    // Stack in PSRAM (this task never touches flash/NVS): keeps 4096 B of internal RAM free
-    ok = xTaskCreatePinnedToCoreWithCaps(textRxTask, "textrx", 4096, NULL, 1, NULL, 0, MALLOC_CAP_SPIRAM) == pdPASS;
+    // Stack in internal RAM, as in v2.41-beta.1, the last build that decoded CW on air. v2.41-beta.2
+    // moved it to PSRAM (72ddb4e), the only change on the CW run path, and CW stopped decoding.
+    ok = xTaskCreatePinnedToCore(textRxTask, "textrx", 4096, NULL, 1, NULL, 0) == pdPASS;
+    if (!ok) Serial.println("[TEXTRX] decoder task not created: no internal RAM");
+  } else {
+    Serial.println("[TEXTRX] no PSRAM for the decoder buffers");
   }
   // Nothing is freed on failure: it cannot happen on a board with its PSRAM, and no retry follows
   failed = !ok;
