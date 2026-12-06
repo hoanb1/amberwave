@@ -382,21 +382,26 @@ private:
   }
 };
 
+static const char *loadError = "";
+const char *eibiLoadError() { return(loadError); }
+
 bool eibiLoadSchedule()
 {
   static const char *eibiMessage = "Loading EiBi Schedule";
   EibiHttp http;
 
-  if(!LittleFS.begin(false, "/littlefs", 2, "littlefs")) return(false);
+  loadError = "";
+  if(!LittleFS.begin(false, "/littlefs", 2, "littlefs")) { loadError = "storage"; return(false); }
 
   // Need to be connected to the network
-  if(getWiFiStatus() < 2) return(false);
+  if(getWiFiStatus() < 2) { loadError = "no Wi-Fi"; return(false); }
 
   drawScreen(eibiMessage, "Connecting...");
 
   // Open HTTP connection to EiBi site
   if(!http.get(EIBI_URL))
   {
+    loadError = "no server";
     drawScreen(eibiMessage, "Failed connecting to EiBi!");
     http.end();
     return(false);
@@ -406,6 +411,7 @@ bool eibiLoadSchedule()
   fs::File file = LittleFS.open(TEMP_PATH, "wb");
   if(!file)
   {
+    loadError = "no space";
     drawScreen(eibiMessage, "Failed opening local storage!");
     http.end();
     return(false);

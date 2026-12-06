@@ -24,6 +24,8 @@ struct StationSchedule
 bool eibiAvailable();
 void eibiReleaseFsIfUnused();
 bool eibiLoadSchedule();
+// Why the last load failed ("" when it did not)
+const char *eibiLoadError();
 // The schedule as a table in frequency order, for the V3S on-air browser
 size_t eibiCount();
 bool eibiRead(size_t index, StationSchedule &entry);
