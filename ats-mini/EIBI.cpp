@@ -313,19 +313,33 @@ void eibiReleaseFsIfUnused()
 // chunked bodies, and nothing else.
 class EibiHttp {
 public:
+  // Why get() failed, for the menu ("DNS failed", "connect failed", "HTTP 301", ...)
+  char error[20] = "";
+
   bool get(const char *url)
   {
-    if(strncmp(url, "http://", 7) != 0) return(false);
+    if(strncmp(url, "http://", 7) != 0) { strlcpy(error, "bad URL", sizeof(error)); return(false); }
     String host = url + 7;
     String path = "/";
     int slash = host.indexOf('/');
     if(slash >= 0) { path = host.substring(slash); host = host.substring(0, slash); }
 
-    if(!client.connect(host.c_str(), 80)) return(false);
-    client.setTimeout(5);   // seconds
+    IPAddress ip;
+    if(WiFi.hostByName(host.c_str(), ip) != 1) { strlcpy(error, "DNS failed", sizeof(error)); return(false); }
+
+    // Milliseconds, not seconds: with 5 the status line was read before the server could answer
+    client.setTimeout(5000);
+    if(!client.connect(ip, 80)) { strlcpy(error, "connect failed", sizeof(error)); return(false); }
     client.printf("GET %s HTTP/1.1\r\nHost: %s\r\nConnection: close\r\n\r\n", path.c_str(), host.c_str());
 
-    if(readLine().indexOf(" 200") < 0) return(false);
+    String status = readLine();
+    if(status.indexOf(" 200") < 0)
+    {
+      int sp = status.indexOf(' ');
+      if(sp > 0) snprintf(error, sizeof(error), "HTTP %s", status.substring(sp + 1, sp + 4).c_str());
+      else strlcpy(error, "no reply", sizeof(error));
+      return(false);
+    }
     for(;;)
     {
       String line = readLine();
@@ -382,6 +396,7 @@ private:
   }
 };
 
+static char loadErrorBuf[20];
 static const char *loadError = "";
 const char *eibiLoadError() { return(loadError); }
 
@@ -401,7 +416,7 @@ bool eibiLoadSchedule()
   // Open HTTP connection to EiBi site
   if(!http.get(EIBI_URL))
   {
-    loadError = "no server";
+    strlcpy(loadErrorBuf, http.error, sizeof(loadErrorBuf)); loadError = loadErrorBuf;
     drawScreen(eibiMessage, "Failed connecting to EiBi!");
     http.end();
     return(false);

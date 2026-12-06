@@ -1100,7 +1100,7 @@ static void v3sItemValue(const V3sItem &it, V3sRow &r)
     if(optionSstvAuto()) r.flags |= V3ROW_GOOD;
   }
   else if(it.act == ACT_FAXSLANT) snprintf(v, n, "%+d ppm", wefaxPpm());
-  else if(it.act == ACT_EIBI) strlcpy(v, eibiAvailable() ? "loaded" : eibiLoadError()[0] ? eibiLoadError() : "not loaded", n);
+  else if(it.act == ACT_EIBI) strlcpy(v, eibiLoadError()[0] ? eibiLoadError() : eibiAvailable() ? "loaded" : "not loaded", n);
   else if(it.act == ACT_ABOUT) snprintf(v, n, "v%d.%02d", VER_APP / 100, VER_APP % 100);
   else if(it.act == ACT_STATION)
   {
