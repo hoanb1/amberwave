@@ -266,7 +266,7 @@ void eibiPageDraw()
   }
 
   // Notices instead of a wrong list
-  const char *notice = !loaded ? "No schedule: Network > Load EiBi" :
+  const char *notice = !loaded ? "No schedule: Network and Time > Load EiBi" :
                        filterAir && !timeOk ? "Clock not set: connect Wi-Fi" :
                        !count ? "Nothing on air with these filters" : NULL;
   if(notice)

@@ -4,19 +4,25 @@
 
 | | Version | Online update and hoan.uk installer |
 |---|---|---|
-| 🌐 Latest beta the radio installs online | **v2.41-beta.3** (GitHub "Latest"), **not fully tested** | Yes |
+| 🌐 Latest beta the radio installs online | **v2.41-beta.4** (GitHub "Latest"), **not fully tested** | Yes |
 | ✋ Earlier beta | **v2.40** and older | No, by hand |
 
 The radio's online update and <https://hoan.uk/hardware/amberwave> follow only the release GitHub marks "Latest". Any other release, including a pre-release, is installed **by hand, at your own risk**.
+
+## What 2.41-beta.4 changes
+
+See "2.41-beta.4" in the [changelog](changelog.md):
+
+* New: EiBi On Air browser (V3S, Menu > Receiver); the knob tunes each station.
+* Fixed: Load EiBi failed with "no server" (5 ms HTTP timeout); errors now say why. Reload EiBi once after updating.
 
 ## What 2.41-beta.3 changes
 
 See "2.41-beta.3" in the [changelog](changelog.md):
 
-* V3S: CW decoding works again on air; "CW" and "CW text" are now one CW mode.
-* V3S: Auto SSTV starts the picture decoder when it hears an SSTV header (Menu > Receiver, on by default); SSTV tolerates tuning up to about 750 Hz off.
-* V3S: EiBi On Air lists the stations on air now, with band and language filters. Run Load EiBi once after updating; the download is fixed and shows why it failed.
-* V3S: the menu is regrouped in a more logical order.
+* Fixed: CW and text decode (decoder task stack back in internal RAM). Not confirmed on air.
+* V3S: restructured menu tree, tab focus kept after idle; CW and CW text merged into one CW mode.
+* New: Auto SSTV (detects a VIS header; Menu > Receiver). SSTV decodes pictures up to about 750 Hz off tune.
 
 ## What 2.41-beta.2 changed
 
