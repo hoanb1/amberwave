@@ -41,10 +41,6 @@ Beta. This is the version radios install with the online update and the hoan.uk 
 
 - V3S: CW and text decode: the text decoder task stack is back in internal RAM, and a failed start is logged. Not confirmed on air by the owner yet.
 
-### Documentation
-
-- The V4 board needs no IO11 wire (not confirmed by the schematic).
-
 ## 2.41-beta.2 (beta, not fully tested)
 
 Beta. This is the version radios install with the online update and the hoan.uk installer. All Amberwave versions are beta; there is no official release yet. See [Versions and beta](https://github.com/hoanb1/amberwave/blob/main/docs/source/versions.md).
