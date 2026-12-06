@@ -14,11 +14,12 @@
 namespace sstv {
 
 static const float PI_F = 3.14159265f;
-static const float CENTER_HZ = 1700.0f;       // 1700/6000 = 17/60: the oscillator repeats every 60 samples
+static const float CENTER_HZ = 1900.0f;       // 1900/6000 = 19/60: the oscillator repeats every 60 samples. The
+                                              // band (900..2900 Hz) also holds a picture sent 600 Hz high
 static const float SPM = SAMPLE_RATE / 1000.0f; // Samples per millisecond
 static const int PRE_SAMPLES = 360;           // History kept before the end of the header
 static const int SYNC_SEARCH_STEP = 12;       // Header search every 2 ms
-static const float MAX_OFFSET_HZ = 350.0f;    // Largest tuning offset accepted from a VIS leader
+static const float MAX_OFFSET_HZ = 750.0f;    // Largest tuning offset accepted from a VIS leader (a PortaPack was seen +630 Hz off)
 static const float SYNC_SPREAD_HZ = 80.0f;    // Pulses of one train have about the same frequency
 static const int SYNC_HISTORY = 2000;         // Samples kept before a first sync found without a header (Scottie: 278 ms)
 static const float LOST_SYNC_MS = 15000.0f;   // Long gap: this long without a line sync ends the picture
@@ -39,6 +40,10 @@ static const struct { float below, minOff, maxOff; int extra; } SYNC_RANGES[] = 
   { 1360.0f, -150.0f, 125.0f, 0 },
   { 1170.0f, -330.0f, -80.0f, 0 },
   { 1560.0f,   80.0f, 340.0f, 2 },
+  // Far above tune (a transmitter or reference crystal tens of ppm off, a PortaPack was seen +630 Hz);
+  // far below does not fit: the sync would fall under the demodulator's 800 Hz floor
+  { 1770.0f,  320.0f, 560.0f, 2 },
+  { 2000.0f,  540.0f, 750.0f, 2 },
 };
 
 const ModeInfo &modeInfo(Mode mode) { return MODES[mode < MODE_COUNT ? mode : MODE_NONE]; }
@@ -49,7 +54,7 @@ void Decoder::begin(int16_t *freqBuf, size_t freqCap, uint16_t *image)
   cap = freqCap;
   img = image;
 
-  fm.begin(CENTER_HZ);
+  fm.begin(CENTER_HZ, 3000.0f, true);   // Up to 3 kHz: white of a picture sent 600 Hz high
   reset();
 }
 
@@ -305,9 +310,13 @@ bool Decoder::findSync(double predicted, double window, double *found) const
   if (to + length + length / 4 >= (int)len) to = (int)len - length - length / 4 - 1;
   if (to < from) return false;
 
-  // 1 at the sync frequency, 0 at black and above
+  // 1 at the sync frequency, 0 at black and above, and 0 well below the sync too: far off tune (+600 Hz)
+  // noise centred near 1700 Hz is below black and would otherwise count as a sync on every line
   auto level = [&](int i) {
-    float v = (1450.0f - (freq[i] - offset)) / 200.0f;
+    float d = freq[i] - offset;
+    float v = (1450.0f - d) / 200.0f;
+    float w = (d - 950.0f) / 200.0f;
+    if (w < v) v = w;
     return v < 0 ? 0.0f : v > 1 ? 1.0f : v;
   };
 

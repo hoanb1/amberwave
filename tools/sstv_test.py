@@ -20,6 +20,7 @@ CASES = [
     ("m1-high", "m1", "Martin M1", ["--offset", "200", "--snr", "15"], 14),     # Off tune, with header
     ("s1-low", "s1", "Scottie S1", ["--offset", "-300"], 15),
     ("r36-high", "r36", "Robot36", ["--offset", "300", "--snr", "15"], 12),
+    ("s1-far-high", "s1", "Scottie S1", ["--offset", "630", "--snr", "15"], 12),   # PortaPack seen +630 Hz off
 ]
 # Tuned in mid-picture (no header): name, mode, expected mode name, generator options, seconds cut off, PSNR floor
 JOINED = [
@@ -31,6 +32,7 @@ JOINED = [
     ("r36-mid-high", "r36", "Robot36", ["--offset", "200", "--snr", "15"], 10, 11),
     ("s1-mid-low", "s1", "Scottie S1", ["--offset", "-250", "--snr", "15"], 40, 12),
     ("r36-mid-low", "r36", "Robot36", ["--offset", "-150", "--snr", "15"], 10, 11),
+    ("s1-mid-far", "s1", "Scottie S1", ["--offset", "620", "--snr", "15"], 40, 11),
 ]
 # Fades: name, mode, expected mode name, generator options, seconds cut off, (from, to) seconds replaced by noise,
 # PSNR floor. The picture must stay one picture and reach the same length

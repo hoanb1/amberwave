@@ -13,9 +13,12 @@
 class FmDemod {
 public:
   // centerHz must be a multiple of 100 Hz: the oscillator repeats every 60 samples at 6 kHz
-  void begin(float centerHz)
+  // topHz: the highest frequency put out (SSTV: 3000, so that white still reads when sent 600 Hz high)
+  void begin(float centerHz, float topHz = 2700.0f, bool silentLow = false)
   {
     center = centerHz;
+    highHz = topHz;
+    quietLow = silentLow;
     // Low pass at 1 kHz (Hamming windowed sinc): passes the signal, removes the mixer image
     float sum = 0;
     for (int i = 0; i < TAPS; i++) {
@@ -43,7 +46,7 @@ public:
     dcValid = false;
   }
 
-  // One audio sample in, instantaneous frequency (Hz, 800..2700) out
+  // One audio sample in, instantaneous frequency (Hz, 800..topHz) out
   int16_t process(int16_t x)
   {
     if (!dcValid) { dc = x; dcValid = true; }
@@ -67,9 +70,11 @@ public:
     float im = q * prevI - i * prevQ;
     prevI = i;
     prevQ = q;
+    // No signal at all (digital silence): the angle is meaningless. quietLow reads it as the floor
+    if (quietLow && fabsf(re) + fabsf(im) < 1.0f) return 800;
     float f = center + atan2f(im, re) * (RATE / (2.0f * PI_F));
     if (f < 800.0f) f = 800.0f;
-    if (f > 2700.0f) f = 2700.0f;
+    if (f > highHz) f = highHz;
     return (int16_t)lroundf(f);
   }
 
@@ -80,6 +85,8 @@ private:
   static constexpr float PI_F = 3.14159265f;
 
   float center = 1900.0f;
+  float highHz = 2700.0f;
+  bool quietLow = false;   // SSTV: silence must not look like a sync sent 600 Hz high
   float taps[TAPS], histI[TAPS], histQ[TAPS], oscCos[PERIOD], oscSin[PERIOD];
   float dc = 0, prevI = 0, prevQ = 0;
   int histPos = 0, oscPos = 0;

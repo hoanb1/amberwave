@@ -88,7 +88,7 @@ private:
   struct Pulse { uint32_t centre; uint16_t width; float freq; };
   static const int PULSES = 24;
   static const int SMOOTH = 12;       // 2 ms
-  static const int TRAINS = 3;        // One per range of tuning offsets
+  static const int TRAINS = 5;        // One per range of tuning offsets
   struct SyncTrain {
     Pulse pulses[PULSES];
     int n;                            // Pulses stored since the last clear
