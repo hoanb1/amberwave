@@ -264,7 +264,7 @@ The LCD **Menu** starts with **Band** and **Mode**, then four groups (two levels
 
 | Group | Rows |
 |---|---|
-| Receiver | Bandwidth, Squelch, AGC/ATT, Audio DSP (AVC, Soft Mute), Auto SSTV (On/Off), FM (Region, RDS) |
+| Receiver | EiBi On Air, Bandwidth, Squelch, AGC/ATT, Audio DSP (AVC, Soft Mute), Auto SSTV (On/Off), FM (Region, RDS) |
 | Display | Brightness, Theme, Frequency Units (kHz or MHz), Scroll Direction |
 | Network and Time | Wi-Fi, UTC Offset, PC Control, Load EiBi |
 | System | Calibration, Memory groups, Power and Sleep (Sleep Timer, Sleep Behaviour, Screen, Speaker, Wi-Fi power, Sleep now), Update, About |
@@ -361,6 +361,15 @@ The receiver can download the [EiBi](http://eibispace.de/dx/sked-b26.csv) shortw
 * To display scheduled stations correctly, the receiver’s clock must be set. The simplest and most battery-preserving way is to configure a Wi-Fi internet connection and then switch it to Sync Only mode. The UTC offset setting doesn’t matter, as the receiver syncs via NTP in UTC. A less reliable alternative is to use RDS CT, but this requires finding a station that broadcasts UTC time (not local time).
 * Once set up, the receiver will display station names currently broadcasting on specific frequencies (only scheduled times are considered; days of the week are ignored for now).
 * You can quickly jump between stations using the Seek mode (marked by a clock icon). To switch between modes, short press the encoder while in Seek mode (not on the V3S, where the **◀ ▶** buttons always search for signals).
+
+
+### EiBi On Air (V3S)
+
+**Menu > Receiver > EiBi On Air** lists the schedule entries that are on air now (UTC time and weekday from the radio clock). Turn the knob to step through them: each one is tuned in AM so you hear it, switching band when needed. Push leaves it tuned; hold or the Back row returns to the station you started from. Each row shows frequency, station, country, language and time range.
+
+The rows above the stations are filters: **ON AIR** (now or any time), **Band** (this band or all) and **Language** (any, or one of the most common codes, with the name for the usual ones). The list is cut at 1500 stations. Without a clock (needs Wi-Fi time) or without the schedule a notice is shown instead of a list.
+
+The weekday needs the real date, so the manual clock without a date is not enough. Days in the Days column are read as EiBi gives them (`Mo-Fr`, `Tu,Th`, `1245`, wrapping ranges); a transmission past midnight counts for the day it started. `irr` and `alt` are always listed, date-only entries never, `1.Sa` as every Saturday. The seasonal Start/Stop dates are ignored. After updating from an older firmware, run **Load EiBi** once: the stored schedule has a new format.
 
 ## Reset
 

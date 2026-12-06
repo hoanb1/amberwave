@@ -9,6 +9,7 @@
 #include "BandScan.h"
 #include "WifiPage.h"
 #include "UpdatePage.h"
+#include "EibiPage.h"
 #include "PowerSave.h"
 #include "Utils.h"
 
@@ -390,6 +391,7 @@ bool drawV3sMenu()
   else if(cmd == CMD_SCAN) drawScan();
   else if(cmd == CMD_WIFI) wifiPageDraw();
   else if(cmd == CMD_UPDATE) updPageDraw();
+  else if(cmd == CMD_EIBI) eibiPageDraw();
   else if(v3sIsList(cmd) && (cmd != CMD_STATION || stationEditInList())) drawList(cmd);
   else if(v3sNumberInfo(cmd, number)) drawNumber(number);
   else if(cmd == CMD_STATION) drawStationEdit();   // a field is open

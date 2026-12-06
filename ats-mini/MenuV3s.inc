@@ -22,7 +22,7 @@ enum { ACT_PAGE, ACT_EDIT, ACT_CLEAR, ACT_STATION, ACT_EIBI, ACT_ABOUT, ACT_CAL,
        ACT_TEXTREV, ACT_TEXTCLEAR, ACT_POWER,
        ACT_SCANSAVE, ACT_SCANNAME, ACT_SCANSLOT, ACT_SCANCLOSE,
        ACT_SSTVBROWSE, ACT_SSTVLIVE, ACT_UPDATE, ACT_RIGCTL, ACT_SSTVAUTO,
-       ACT_FAXSTART, ACT_FAXSTOP, ACT_FAXSLANT };
+       ACT_FAXSTART, ACT_FAXSTOP, ACT_FAXSLANT, ACT_EIBIAIR };
 
 struct V3sItem
 {
@@ -43,6 +43,7 @@ static const V3sItem v3sRootItems[] =
 };
 static const V3sItem v3sReceiverItems[] =
 {
+  {"EiBi On Air", VI_GLOBE, ACT_EIBIAIR, 0},
   {"Bandwidth", VI_BANDWIDTH, ACT_EDIT, CMD_BANDWIDTH},
   {"Squelch", VI_SQUELCH, ACT_EDIT, CMD_SQUELCH},
   {"AGC/ATT", VI_AGC, ACT_EDIT, CMD_AGC},
@@ -736,6 +737,8 @@ static const char *v3sItemOff(const V3sItem &it)
     return(ft8GetDigitalMode() == FT8_DIG_WEFAX ? nullptr : "WEFAX only");
   if(it.act == ACT_PAGE && it.arg == PG_FM)
     return(currentMode == FM ? nullptr : "FM only");
+  if(it.act == ACT_EIBIAIR)
+    return(eibiAvailable() ? nullptr : "Load EiBi first");
   return(v3sMemOff(it.act));
 }
 
@@ -805,6 +808,7 @@ static void v3sActivate()
     case ACT_EIBI:    currentCmd = CMD_NONE; eibiLoadSchedule(); break;
     case ACT_ABOUT:   currentCmd = CMD_ABOUT; break;
     case ACT_UPDATE:  updPageOpen(); break;
+    case ACT_EIBIAIR: eibiPageOpen(); break;
     case ACT_CAL:
       calIdx = it.arg;
       if(calIdx == CAL_AUTO) { currentCmd = CMD_AUTOCAL; autoCalMenuOpen(); }
@@ -829,6 +833,7 @@ static bool v3sEditClick(uint16_t cmd)
   if(cmd == CMD_WIFI) { wifiPageClick(); return(true); }
   if(cmd == CMD_ABOUT) return(true);
   if(cmd == CMD_UPDATE) { if(!updPageClick()) v3sShowPage(PG_SYSTEM); return(true); }
+  if(cmd == CMD_EIBI) { if(!eibiPageClick()) v3sShowPage(PG_RECEIVER); return(true); }
 
   // Tune: a push opens the digit selector and confirms it
   if(cmd == CMD_FREQ) { v3sDigitSel = !v3sDigitSel; return(true); }
@@ -910,6 +915,7 @@ void v3sBack()
   {
     case CMD_ABOUT:
     case CMD_UPDATE:   v3sShowPage(PG_SYSTEM); break;
+    case CMD_EIBI:     eibiPageBack(); v3sShowPage(PG_RECEIVER); break;
     case CMD_WIFI:     wifiPageBack(); break;
     case CMD_SEEK:     v3sSeekDone(); break;
     case CMD_CONTENT:  v3sContentDone(); break;

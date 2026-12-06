@@ -1,0 +1,1 @@
+V3S: EiBi On Air (Menu > Receiver): browse the EiBi stations on air now, filter by band and language, and tune each with the knob. The stored schedule gained days, country and language: run Load EiBi once after updating.

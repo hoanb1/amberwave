@@ -56,6 +56,7 @@
 #define CMD_SLEEPTIMER 0x3700 // | V3S: bedtime Sleep Timer
 #define CMD_WIFI       0x3800 // | V3S: Wi-Fi page
 #define CMD_UPDATE     0x3900 // | V3S: online firmware update page
+#define CMD_EIBI       0x3B00 // | V3S: EiBi On Air browser
 #define CMD_PCCTL      0x3A00 //-+ Classic: PC control on or off
 
 // UI Layouts

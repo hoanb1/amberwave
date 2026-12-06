@@ -17,6 +17,7 @@
 #include "MenuScreen.h"
 #include "WifiPage.h"
 #include "UpdatePage.h"
+#include "EibiPage.h"
 #include "SstvRx.h"
 #include "Ft8Tx.h"
 #include "Storage.h"
@@ -1371,6 +1372,7 @@ bool doSideBar(uint16_t cmd, int16_t enc, int16_t enca)
 #if defined(BOARD_V3S)
     case CMD_WIFI:      wifiPageTurn(scrollDirection * enc, scrollDirection * enca);break;
     case CMD_UPDATE:    updPageTurn(scrollDirection * enc);break;
+    case CMD_EIBI:      eibiPageTurn(scrollDirection * enc);break;
 #endif
     case CMD_ZOOM:      doZoom(enc);break;
     case CMD_SCROLL:    doScrollDir(enc);break;

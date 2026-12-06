@@ -1357,7 +1357,7 @@ void loop()
 #endif
     if(currentCmd != CMD_NONE && currentCmd != CMD_SEEK && currentCmd != CMD_CONTENT && currentCmd != CMD_SCAN && currentCmd != CMD_MEMORY && currentCmd != CMD_STATION && currentCmd != CMD_RENAME && currentCmd != CMD_AUTOCAL)
 #if defined(BOARD_V3S)
-    if(currentCmd != CMD_WIFI && currentCmd != CMD_UPDATE)
+    if(currentCmd != CMD_WIFI && currentCmd != CMD_UPDATE && currentCmd != CMD_EIBI)
 #endif
     {
       currentCmd = CMD_NONE;
