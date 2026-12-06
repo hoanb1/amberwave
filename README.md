@@ -108,6 +108,7 @@ FT8/FT4 decoding, web audio and the web waterfall need **one wire** on the V3S. 
 * ⚠️ Disconnect **USB and the battery** before soldering. A modification is at your own risk.
 * ⚠️ Use a thin insulated wire and check for solder bridges to the neighbouring pads.
 * ⚠️ Boards differ. For a board marked **V3.2** the need for this wire is **unconfirmed**: [read first](docs/source/mods.md#v32-board-unconfirmed).
+* ℹ️ V4 board: no IO11 wire expected (audio reaches IO11 already per Neufeld blog and GoldenRadio); not confirmed by a schematic.
 * 🔎 The sketch [`tools/v3s-probe`](tools/v3s-probe) shows whether IO11 receives audio.
 
 ## ⚠️ Notes and caution
