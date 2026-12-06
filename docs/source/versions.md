@@ -4,12 +4,20 @@
 
 | | Version | Online update and hoan.uk installer |
 |---|---|---|
-| 🌐 Latest beta the radio installs online | **v2.41-beta.2** (GitHub "Latest"), **not fully tested** | Yes |
+| 🌐 Latest beta the radio installs online | **v2.41-beta.3** (GitHub "Latest"), **not fully tested** | Yes |
 | ✋ Earlier beta | **v2.40** and older | No, by hand |
 
 The radio's online update and <https://hoan.uk/hardware/amberwave> follow only the release GitHub marks "Latest". Any other release, including a pre-release, is installed **by hand, at your own risk**.
 
-## What 2.41-beta.2 changes
+## What 2.41-beta.3 changes
+
+See "2.41-beta.3" in the [changelog](changelog.md):
+
+* Fixed: CW and text decode (decoder task stack back in internal RAM). Not confirmed on air.
+* V3S: restructured menu tree, tab focus kept after idle; CW and CW text merged into one CW mode.
+* New: Auto SSTV (detects a VIS header; Menu > Receiver). SSTV decodes pictures up to about 750 Hz off tune.
+
+## What 2.41-beta.2 changed
 
 See "2.41-beta.2" in the [changelog](changelog.md):
 

@@ -4,6 +4,28 @@ The user manual is [here](https://github.com/hoanb1/amberwave/blob/main/docs/sou
 
 <!-- towncrier release notes start -->
 
+## 2.41-beta.3 (beta, not fully tested)
+
+Beta. This is the version radios install with the online update and the hoan.uk installer. All Amberwave versions are beta; there is no official release yet. See [Versions and beta](https://github.com/hoanb1/amberwave/blob/main/docs/source/versions.md).
+
+### Added
+
+- V3S: Auto SSTV. In LSB or USB with no decoder running, the radio detects an SSTV VIS header and starts the SSTV decoder. Setting "Auto SSTV" in Menu > Receiver.
+
+### Changed
+
+- V3S: CW and CW text are merged into one CW mode.
+- V3S: the menu tree is restructured (root: Band, Mode, Receiver, Display, Network and Time, System); Sleep Timer moved to Power and Sleep. Tab focus is kept after idle.
+- SSTV decodes pictures sent up to about 750 Hz off tune, and the slant fit ignores stray syncs.
+
+### Fixed
+
+- V3S: CW and text decode: the text decoder task stack is back in internal RAM, and a failed start is logged. Not confirmed on air by the owner yet.
+
+### Documentation
+
+- The V4 board needs no IO11 wire (not confirmed by the schematic).
+
 ## 2.41-beta.2 (beta, not fully tested)
 
 Beta. This is the version radios install with the online update and the hoan.uk installer. All Amberwave versions are beta; there is no official release yet. See [Versions and beta](https://github.com/hoanb1/amberwave/blob/main/docs/source/versions.md).
