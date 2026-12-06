@@ -767,6 +767,17 @@ static void recallDigital(uint16_t freq, uint8_t mode, int dig, int bwIdx)
   else if(dig == FT8_DIG_OFF || mode != USB) ft8SetDigitalMode(FT8_DIG_OFF);
   // A text decoder sets its filter again after a change of band, unless a filter came along
   else if(ft8GetDigitalMode() != dig || (ft8IsTextDig(dig) && bwIdx < 0)) ft8StartTextMode(dig);
+  cwMergeFixup();
+}
+
+// V3S: plain CW (USB on the narrow filter, from saved bands, memories or the web API)
+// is the merged CW mode, so its decoder starts. The classic build keeps plain CW.
+void cwMergeFixup()
+{
+#ifdef BOARD_V3S
+  if(currentMode == USB && bands[bandIdx].bandwidthIdx == 0 && ft8GetDigitalMode() == FT8_DIG_OFF)
+    ft8StartTextMode(FT8_DIG_CW);
+#endif
 }
 
 bool tuneToMemory(const Memory *memory, int bw, int dig)
@@ -886,9 +897,10 @@ void doAgc(int16_t enc)
   rx.setAutomaticGainControl(disableAgc, agcNdx);
 }
 
-// LCD Mode menu: 0=LSB, 1=USB, 2=AM, 3=FT8, 4=FT4, (V3S: SSTV, CW, CW text, RTTY, NAVTEX, WEFAX,) FM last
+// LCD Mode menu: 0=LSB, 1=USB, 2=AM, 3=FT8, 4=FT4, (V3S: SSTV, CW, RTTY, NAVTEX, WEFAX,) FM last.
+// V3S: CW is one mode, the narrow CW filter with the CW text decoder running and the speaker on
 #ifdef BOARD_V3S
-static const char * const modeMenuDesc[] = { "LSB", "USB", "AM", "FT8", "FT4", "SSTV", "CW", "CW text", "RTTY", "NAVTEX", "WEFAX", "FM" };
+static const char * const modeMenuDesc[] = { "LSB", "USB", "AM", "FT8", "FT4", "SSTV", "CW", "RTTY", "NAVTEX", "WEFAX", "FM" };
 #else
 static const char * const modeMenuDesc[] = { "LSB", "USB", "AM", "FT8", "FT4", "FM" };
 #endif
@@ -901,11 +913,11 @@ static int getModeMenuIdx()
     if (ft8GetDigitalMode() == FT8_DIG_FT4) return 4;
     if (ft8GetDigitalMode() == FT8_DIG_SSTV) return 5;
 #ifdef BOARD_V3S
-    if (ft8GetDigitalMode() == FT8_DIG_CW) return 7;
-    if (ft8GetDigitalMode() == FT8_DIG_RTTY) return 8;
-    if (ft8GetDigitalMode() == FT8_DIG_NAVTEX) return 9;
-    if (ft8GetDigitalMode() == FT8_DIG_WEFAX) return 10;
-    if (bands[bandIdx].bandwidthIdx == 0) return 6; // CW
+    if (ft8GetDigitalMode() == FT8_DIG_CW) return 6;
+    if (ft8GetDigitalMode() == FT8_DIG_RTTY) return 7;
+    if (ft8GetDigitalMode() == FT8_DIG_NAVTEX) return 8;
+    if (ft8GetDigitalMode() == FT8_DIG_WEFAX) return 9;
+    if (bands[bandIdx].bandwidthIdx == 0) return 6; // CW (decoder about to start)
 #endif
     return 1;
   }
@@ -1046,6 +1058,7 @@ void changeMode(uint8_t mode, bool cw, bool drawLoadingSSB)
   carryMode(idx, mode, cw);
   selectBand(idx, drawLoadingSSB);
   if (stays && hz && isSSB()) updateBFO(hz);
+  if (cw) cwMergeFixup();
 }
 
 void changeDigitalMode(uint8_t dig)
@@ -1093,11 +1106,9 @@ static void setModeIdx(int mIdx)
 #ifdef BOARD_V3S
   else if (mIdx == 5)
     changeDigitalMode(FT8_DIG_SSTV);
-  else if (mIdx == 6)
-    changeMode(USB, true, true);
-  else if (mIdx >= 7 && mIdx <= 9)
-    changeDigitalMode(mIdx == 7 ? FT8_DIG_CW : mIdx == 8 ? FT8_DIG_RTTY : FT8_DIG_NAVTEX);
-  else if (mIdx == 10)
+  else if (mIdx >= 6 && mIdx <= 8)
+    changeDigitalMode(mIdx == 6 ? FT8_DIG_CW : mIdx == 7 ? FT8_DIG_RTTY : FT8_DIG_NAVTEX);
+  else if (mIdx == 9)
     changeDigitalMode(FT8_DIG_WEFAX);
 #endif
   else
@@ -1111,8 +1122,8 @@ void doMode(int16_t enc)
 
 #if defined(BOARD_V3S)
 // Mode on the screen itself: the receiver modes, then the decoder modes.
-// Entries of modeMenuDesc: FM AM LSB USB CW FT8 FT4 SSTV, CW text, RTTY, NAVTEX, WEFAX
-static const uint8_t modeListOrder[] = { 11, 2, 0, 1, 6, 3, 4, 5, 7, 8, 9, 10 };
+// Entries of modeMenuDesc: FM AM LSB USB CW FT8 FT4 SSTV, RTTY, NAVTEX, WEFAX
+static const uint8_t modeListOrder[] = { 10, 2, 0, 1, 6, 3, 4, 5, 7, 8, 9 };
 static_assert(ITEM_COUNT(modeListOrder) == ITEM_COUNT(modeMenuDesc), "every mode in place");
 
 // Position of the current mode in that list

@@ -21,7 +21,7 @@ enum { ACT_PAGE, ACT_EDIT, ACT_CLEAR, ACT_STATION, ACT_EIBI, ACT_ABOUT, ACT_CAL,
        ACT_MEMSAVE, ACT_MEMREN, ACT_MEMDEL, ACT_MEMRST, ACT_MEMCONFIRM, ACT_MEMCAT, ACT_MEMEDIT,
        ACT_TEXTREV, ACT_TEXTCLEAR, ACT_POWER,
        ACT_SCANSAVE, ACT_SCANNAME, ACT_SCANSLOT, ACT_SCANCLOSE,
-       ACT_SSTVBROWSE, ACT_SSTVLIVE, ACT_UPDATE, ACT_RIGCTL,
+       ACT_SSTVBROWSE, ACT_SSTVLIVE, ACT_UPDATE, ACT_RIGCTL, ACT_SSTVAUTO,
        ACT_FAXSTART, ACT_FAXSTOP, ACT_FAXSLANT };
 
 struct V3sItem
@@ -47,6 +47,7 @@ static const V3sItem v3sReceiverItems[] =
   {"Squelch", VI_SQUELCH, ACT_EDIT, CMD_SQUELCH},
   {"AGC/ATT", VI_AGC, ACT_EDIT, CMD_AGC},
   {"Audio DSP", VI_AVC, ACT_PAGE, PG_DSP},
+  {"Auto SSTV", VI_IMAGE14, ACT_SSTVAUTO, 0},
   {"FM", VI_RDS, ACT_PAGE, PG_FM},
 };
 static const V3sItem v3sFt8Items[] =
@@ -749,6 +750,8 @@ static void v3sNote(const char *msg, bool good)
   v3sToastOn = true;
 }
 
+void v3sShowNote(const char *msg, bool good) { v3sNote(msg, good); }
+
 static void v3sActivate()
 {
   uint8_t page = v3sPageOf(currentCmd);
@@ -784,6 +787,7 @@ static void v3sActivate()
       break;
     case ACT_TEXTREV: textRxSetReverse(!textRxReverse()); break;
     case ACT_RIGCTL:  optionSetRigCtl(!optionRigCtl()); break;
+    case ACT_SSTVAUTO: optionSetSstvAuto(!optionSstvAuto()); break;
     case ACT_FAXSTART:
       wefaxStart();
       currentCmd = CMD_NONE;
@@ -1003,9 +1007,9 @@ static int v3sSavedChoice(uint16_t cmd)
     if(v3sSnap.mode == FM) return(LAST_ITEM(modeMenuDesc));
     if(v3sSnap.mode == USB) return(v3sSnap.digital == FT8_DIG_FT8 ? 3 : v3sSnap.digital == FT8_DIG_FT4 ? 4 :
                                   v3sSnap.digital == FT8_DIG_SSTV ? 5 :
-                                  v3sSnap.digital == FT8_DIG_CW ? 7 : v3sSnap.digital == FT8_DIG_RTTY ? 8 :
-                                  v3sSnap.digital == FT8_DIG_NAVTEX ? 9 :
-                                  v3sSnap.digital == FT8_DIG_WEFAX ? 10 :
+                                  v3sSnap.digital == FT8_DIG_CW ? 6 : v3sSnap.digital == FT8_DIG_RTTY ? 7 :
+                                  v3sSnap.digital == FT8_DIG_NAVTEX ? 8 :
+                                  v3sSnap.digital == FT8_DIG_WEFAX ? 9 :
                                   v3sSnap.bands[v3sSnap.bandIdx].bandwidthIdx == 0 ? 6 : 1);
     return(v3sSnap.mode == AM ? 2 : 0);
   }
@@ -1083,6 +1087,11 @@ static void v3sItemValue(const V3sItem &it, V3sRow &r)
   {
     strlcpy(v, optionRigCtl() ? "On" : "Off", n);
     if(optionRigCtl()) r.flags |= V3ROW_GOOD;
+  }
+  else if(it.act == ACT_SSTVAUTO)
+  {
+    strlcpy(v, optionSstvAuto() ? "On" : "Off", n);
+    if(optionSstvAuto()) r.flags |= V3ROW_GOOD;
   }
   else if(it.act == ACT_FAXSLANT) snprintf(v, n, "%+d ppm", wefaxPpm());
   else if(it.act == ACT_EIBI) strlcpy(v, eibiAvailable() ? "loaded" : "not loaded", n);

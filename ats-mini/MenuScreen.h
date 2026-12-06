@@ -50,6 +50,7 @@ void v3sEditExternal();                  // call before web tuning: drops the op
 void v3sBack();                          // long press: one level up, nothing saved
 const char *v3sToast(bool *saved);       // "Saved ..." / "Cancelled ...", nullptr if none
 bool v3sToastExpired();                  // true once, when the toast has to be removed
+void v3sShowNote(const char *msg, bool good);   // a short toast over the screen
 
 // Memory list (Menu.cpp): the position shown in its header; returns what a push does
 const char *v3sMemStatus(char *right, size_t size);

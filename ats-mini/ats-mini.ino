@@ -24,6 +24,7 @@
 #include "StationEdit.h"
 #include "Layout-FT8.h"
 #include "SstvRx.h"
+#include "SstvAuto.h"
 #include "DecodeRx.h"
 #include "esp_bt.h"
 #include "AutoCal.h"
@@ -303,6 +304,7 @@ void setup()
   drawSplash("Tuning...", 90);
   selectBand(bandIdx, false);
   ft8CheckFrequencyDigitalMode(currentFrequency, currentMode);
+  cwMergeFixup();   // a band saved in plain CW comes back as the merged CW
   delay(50);
   ft8ApplyAudio();
   rx.setMaxSeekTime(SEEK_TIMEOUT);
@@ -1379,6 +1381,9 @@ void loop()
   // Tick real-time FT8 ADC waterfall & automatic 15s slot decoder
   uint32_t ft8Start = micros();
   needRedraw |= ft8TickWaterfall();
+#ifdef BOARD_V3S
+  sstvAutoTick();
+#endif
   perfAdd(PERF_FT8, micros() - ft8Start);
   needRedraw |= autoCalTick();
 

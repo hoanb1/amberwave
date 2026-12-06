@@ -16,6 +16,7 @@
 #include "OnlineUpdate.h"
 #include "PskReporter.h"
 #include "SstvRx.h"
+#include "SstvAuto.h"
 #include "DecodeRx.h"
 #include "WefaxRx.h"
 
@@ -605,6 +606,7 @@ static void adcTask(void *arg) {
         uint8_t *ring = webAudRing;
 #ifdef BOARD_V3S
         sstvFeed(acc);
+        sstvAutoFeed(acc);
         textRxFeed(acc);
         wefaxFeed(acc);
         static bool webAudWas = false;
@@ -1653,6 +1655,10 @@ void ft8SetDigitalMode(uint8_t digMode) {
 }
 
 uint8_t ft8GetDigitalMode() {
+#ifdef BOARD_V3S
+  // Auto SSTV starts the decoder in LSB too, without changing the mode
+  if (currentMode == LSB && ft8DigitalMode == FT8_DIG_SSTV && !autoCalActive()) return FT8_DIG_SSTV;
+#endif
   if (currentMode != USB || autoCalActive()) return FT8_DIG_OFF;
   return ft8DigitalMode;
 }
@@ -1691,8 +1697,8 @@ static void applyDigitalRxProfile() {
 
 void ft8StartTextMode(uint8_t digMode) {
   setDigitalRxProfile(bands[bandIdx]);
-  // The CW tone search ends at 1000 Hz: a narrower filter keeps other signals out
-  if (digMode == FT8_DIG_CW) bands[bandIdx].bandwidthIdx = 2; // 1.2k
+  // CW listens on the narrow CW filter (0.5k), the same as plain CW: one merged CW mode
+  if (digMode == FT8_DIG_CW) bands[bandIdx].bandwidthIdx = 0;
   // NAVTEX sits at 1000 Hz
   if (digMode == FT8_DIG_NAVTEX) bands[bandIdx].bandwidthIdx = 3; // 2.2k
   doAgc(0);

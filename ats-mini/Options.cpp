@@ -6,7 +6,7 @@
 #include <Preferences.h>
 #include <ESPAsyncWebServer.h>
 
-static bool optLog = true, optHiRes = true, optWebWf = true, optRig = false;
+static bool optLog = true, optHiRes = true, optWebWf = true, optRig = false, optSstvAuto = true;
 static volatile int8_t reqLog = -1, reqHiRes = -1, reqWebWf = -1, reqRig = -1;   // -1 none, else the new value
 
 static void optionsSave() {
@@ -16,6 +16,7 @@ static void optionsSave() {
   p.putBool("hires", optHiRes);
   p.putBool("webwf", optWebWf);
   p.putBool("rigctl", optRig);
+  p.putBool("sstvauto", optSstvAuto);
   p.end();
 }
 
@@ -26,6 +27,7 @@ void optionsLoad() {
     optHiRes = p.getBool("hires", true);
     optWebWf = p.getBool("webwf", true);
     optRig = p.getBool("rigctl", false);
+    optSstvAuto = p.getBool("sstvauto", true);
     p.end();
   }
   webLogSetEnabled(optLog);
@@ -61,13 +63,22 @@ void optionSetRigCtl(bool on) {
   optionsSave();
 }
 
+bool optionSstvAuto() {
+  return optSstvAuto;
+}
+
+void optionSetSstvAuto(bool on) {
+  optSstvAuto = on;
+  optionsSave();
+}
+
 static String optionsJson() {
   char b[200];
   snprintf(b, sizeof(b),
-           "{\"log\":%s,\"hires\":%s,\"webwf\":%s,\"rigctl\":%s,\"heap\":%u,\"largest\":%u,\"heap_min\":%u}",
+           "{\"log\":%s,\"hires\":%s,\"webwf\":%s,\"rigctl\":%s,\"sstvauto\":%s,\"heap\":%u,\"largest\":%u,\"heap_min\":%u}",
            (reqLog >= 0 ? reqLog : optLog) ? "true" : "false", (reqHiRes >= 0 ? reqHiRes : optHiRes) ? "true" : "false",
            (reqWebWf >= 0 ? reqWebWf : optWebWf) ? "true" : "false",
-           (reqRig >= 0 ? reqRig : optRig) ? "true" : "false",
+           (reqRig >= 0 ? reqRig : optRig) ? "true" : "false", optSstvAuto ? "true" : "false",
            (unsigned)heap_caps_get_free_size(MALLOC_CAP_8BIT), (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_8BIT),
            (unsigned)heap_caps_get_minimum_free_size(MALLOC_CAP_8BIT));
   return String(b);

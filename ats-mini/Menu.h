@@ -135,6 +135,7 @@ void doBand(int16_t enc);
 void changeBand(int idx, bool drawLoadingSSB);
 void carryMode(int idx, uint8_t mode, bool cw);
 void changeMode(uint8_t mode, bool cw, bool drawLoadingSSB);   // FM, LSB, USB, AM
+void cwMergeFixup();   // V3S: plain CW (narrow filter) runs the CW decoder
 void changeDigitalMode(uint8_t dig);                           // FT8_DIG_*
 bool memoryDeletePending(uint8_t idx);   // second push deletes this slot
 bool tuneToMemory(const Memory *memory, int bwIdx = -1, int dig = -1);
