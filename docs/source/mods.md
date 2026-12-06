@@ -30,10 +30,6 @@ Solder it with the power and the battery disconnected. Tuning and the speaker do
 **Unconfirmed.** It is not verified that a V3.2 board needs this wire, that adding it is safe, or that Amberwave works on V3.2. The print under the module mentions GPIO11, so the board may already connect it. Measure first (`tools/v3s-probe`) and do not solder on the strength of this photo.
 ```
 
-```{note}
-**V4 board: no IO11 wire expected.** Reports (Neufeld blog, GoldenRadio firmware sampling GPIO11) say the V4 already routes the receiver audio analog into the ADC on IO11, so no mod is needed. **Not confirmed by a schematic**; check with `tools/v3s-probe` before soldering anything.
-```
-
 ## BOOT and RESET buttons
 
 Some of the ESP32-SI4732 receivers do not have the BOOT and RESET buttons soldered in. You will need these buttons if you want to recover a receiver that was bricked because of a failed flashing process.
