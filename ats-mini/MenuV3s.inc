@@ -36,7 +36,6 @@ static const V3sItem v3sRootItems[] =
 {
   {"Band", VI_BAND, ACT_EDIT, CMD_BAND},
   {"Mode", VI_MODE, ACT_EDIT, CMD_MODE},
-  {"Sleep Timer", VI_MOON, ACT_EDIT, CMD_SLEEPTIMER},
   {"Receiver", VI_BANDWIDTH, ACT_PAGE, PG_RECEIVER},
   {"Display", VI_SUN, ACT_PAGE, PG_DISPLAY},
   {"Network and Time", VI_GLOBE, ACT_PAGE, PG_NETWORK},
@@ -48,6 +47,7 @@ static const V3sItem v3sReceiverItems[] =
   {"Squelch", VI_SQUELCH, ACT_EDIT, CMD_SQUELCH},
   {"AGC/ATT", VI_AGC, ACT_EDIT, CMD_AGC},
   {"Audio DSP", VI_AVC, ACT_PAGE, PG_DSP},
+  {"FM", VI_RDS, ACT_PAGE, PG_FM},
 };
 static const V3sItem v3sFt8Items[] =
 {
@@ -77,9 +77,8 @@ static const V3sItem v3sDisplayItems[] =
 {
   {"Brightness", VI_SUN, ACT_EDIT, CMD_BRT},
   {"Theme", VI_PALETTE, ACT_EDIT, CMD_THEME},
-  {"Units", VI_VIEW, ACT_EDIT, CMD_FREQUNIT},
+  {"Frequency Units", VI_VIEW, ACT_EDIT, CMD_FREQUNIT},
   {"Scroll Direction", VI_SCROLL, ACT_EDIT, CMD_SCROLL},
-  {"Sleep Behaviour", VI_POWER, ACT_EDIT, CMD_SLEEPMODE},
 };
 static const V3sItem v3sNetworkItems[] =
 {
@@ -91,18 +90,19 @@ static const V3sItem v3sNetworkItems[] =
 static const V3sItem v3sSystemItems[] =
 {
   {"Calibration", VI_TARGET, ACT_PAGE, PG_CAL},
-  {"FM", VI_RDS, ACT_PAGE, PG_FM},
   {"Memory groups", VI_MEMORY, ACT_PAGE, PG_GROUPSHOW},
-  {"Power", VI_POWER, ACT_PAGE, PG_POWER},
+  {"Power and Sleep", VI_POWER, ACT_PAGE, PG_POWER},
   {"Update", VI_DOWNLOAD, ACT_UPDATE, 0},
   {"About", VI_INFO, ACT_ABOUT, 0},
 };
 static const V3sItem v3sPowerItems[] =
 {
+  {"Sleep Timer", VI_MOON, ACT_EDIT, CMD_SLEEPTIMER},
+  {"Sleep Behaviour", VI_POWER, ACT_EDIT, CMD_SLEEPMODE},
   {"Screen", VI_VIEW, ACT_POWER, POWER_SCREEN},
-  {"Wi-Fi", VI_WIFI, ACT_POWER, POWER_WIFI},
   {"Speaker", VI_VOLUME, ACT_POWER, POWER_SPEAKER},
-  {"Sleep", VI_MOON, ACT_POWER, POWER_SLEEP},
+  {"Wi-Fi power", VI_WIFI, ACT_POWER, POWER_WIFI},
+  {"Sleep now", VI_MOON, ACT_POWER, POWER_SLEEP},
 };
 static const V3sItem v3sDspItems[] =
 {
@@ -188,7 +188,7 @@ static const struct
   V3S_PAGE("Network and Time", VI_GLOBE, PG_ROOT, v3sNetworkItems),
   V3S_PAGE("System", VI_GEAR, PG_ROOT, v3sSystemItems),
   V3S_PAGE("Audio DSP", VI_AVC, PG_RECEIVER, v3sDspItems),
-  V3S_PAGE("FM", VI_RDS, PG_SYSTEM, v3sFmItems),
+  V3S_PAGE("FM", VI_RDS, PG_RECEIVER, v3sFmItems),
   V3S_PAGE("Clear FT8 log?", VI_CLEAR, PG_FT8, v3sClearItems),
   V3S_PAGE("Calibration", VI_TARGET, PG_SYSTEM, v3sCalRows),
   V3S_PAGE("Memory", VI_MEMORY, PG_ROOT, v3sMemItems),
@@ -200,7 +200,7 @@ static const struct
   V3S_PAGE("Replace?", VI_SAVE12, PG_MEMACT, v3sRepItems),
   V3S_PAGE("Restore?", VI_BACK, PG_PREACT, v3sRstItems),
   V3S_PAGE("Text decoder", VI_DOWNLOAD, PG_ROOT, v3sTextItems),
-  V3S_PAGE("Power", VI_POWER, PG_SYSTEM, v3sPowerItems),
+  V3S_PAGE("Power and Sleep", VI_POWER, PG_SYSTEM, v3sPowerItems),
   V3S_PAGE("Station", VI_MEMORY, PG_ROOT, v3sScanActItems),
   V3S_PAGE("Save to slot", VI_SAVE12, PG_SCANACT, v3sScanSlotItems),
   V3S_PAGE("Replace?", VI_SAVE12, PG_SCANSLOT, v3sScanRepItems),

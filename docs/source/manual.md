@@ -186,7 +186,7 @@ Controls are implemented through the encoder knob:
 | Long press (>2 sec)    | Sleep on/off.                                                         |
 | Press and rotate       | Direct frequency input mode, fine tuning in Seek mode.                |
 
-On the V3S the encoder differs from the table: a **click** (any press under 0.8 s) opens, selects or confirms and never leaves; a **hold** (0.8 s) goes back one level. There is no sleep gesture: sleep is set in **Menu → System → Power** or by the **Sleep Timer**, and any push wakes the radio. It only changes what is highlighted, and tunes only while **Tune** is open (digit highlighted) or on the Scan page. On the radio screen the knob moves a focus ring over the elements on it (see [V3S menu](#v3s-menu)): rotate to pick one and click to open it, hold to come back. In **Tune** (click the frequency) a click opens the digit selector (turn picks the digit, click confirms it); in **Volume** (click the speaker) a click keeps the level; and on the **Scan** page a turn tunes to the station and a click runs the selected row. On the FT8/FT4/SSTV screens the knob changes the view and a click shows the focus ring. A click or turn sent from the web page or the serial port works like the knob. **Volume** changes the level and **Memory** opens the memory list (recall, save, rename and delete); Mode, FT8/FT4 and everything else are in **Menu**. The web page has the **Volume**, **Memory** and **Menu** tabs too: Volume and Memory open a panel over the page, and Menu opens a drawer with the groups **Receiver**, **FT8**, **Display**, **Network and Time**, **Stations**, **System** and **About**. See [V3S menu](#v3s-menu).
+On the V3S the encoder differs from the table: a **click** (any press under 0.8 s) opens, selects or confirms and never leaves; a **hold** (0.8 s) goes back one level. There is no sleep gesture: sleep is set in **Menu → System → Power and Sleep** or by the **Sleep Timer**, and any push wakes the radio. It only changes what is highlighted, and tunes only while **Tune** is open (digit highlighted) or on the Scan page. On the radio screen the knob moves a focus ring over the elements on it (see [V3S menu](#v3s-menu)): rotate to pick one and click to open it, hold to come back. In **Tune** (click the frequency) a click opens the digit selector (turn picks the digit, click confirms it); in **Volume** (click the speaker) a click keeps the level; and on the **Scan** page a turn tunes to the station and a click runs the selected row. On the FT8/FT4/SSTV screens the knob changes the view and a click shows the focus ring. A click or turn sent from the web page or the serial port works like the knob. **Volume** changes the level and **Memory** opens the memory list (recall, save, rename and delete); Mode, FT8/FT4 and everything else are in **Menu**. The web page has the **Volume**, **Memory** and **Menu** tabs too: Volume and Memory open a panel over the page, and Menu opens a drawer with the groups **Receiver**, **FT8**, **Display**, **Network and Time**, **Stations**, **System** and **About**. See [V3S menu](#v3s-menu).
 
 ### Direct frequency input mode
 
@@ -252,7 +252,7 @@ The menu can be invoked by clicking the encoder button and is closed automatical
 
 A knob push turns back on whatever a timer turned off. Wi-Fi or Speaker set to **Off** stays off until changed in the menu. Sleep **Off** sleeps at once (radio menu only) after showing "Push knob to wake".
 
-**Menu → Sleep Timer** is a bedtime countdown (15, 30, 45, 60, 90 or 120 minutes). The knob does not restart it; a moon and the minutes left show in the status bar. At zero the volume fades out over 10 s and the radio sleeps, even while decoding. It is not kept across a restart.
+**Menu → System → Power and Sleep → Sleep Timer** is a bedtime countdown (15, 30, 45, 60, 90 or 120 minutes). The knob does not restart it; a moon and the minutes left show in the status bar. At zero the volume fades out over 10 s and the radio sleeps, even while decoding. It is not kept across a restart.
 
 ## V3S menu
 
@@ -260,12 +260,12 @@ The LCD **Menu** starts with **Band** and **Mode**, then four groups (two levels
 
 | Group | Rows |
 |---|---|
-| Receiver | Bandwidth, AGC/ATT, Squelch, Audio DSP (AVC, Soft Mute) |
-| Display | Brightness, Theme, Units (kHz or MHz), Sleep Behaviour, Scroll Direction |
-| Network and Time | Wi-Fi, UTC Offset, Load EiBi, PC Control |
-| System | Power, Memory groups, Calibration, FM (Region, RDS), About |
+| Receiver | Bandwidth, Squelch, AGC/ATT, Audio DSP (AVC, Soft Mute), FM (Region, RDS) |
+| Display | Brightness, Theme, Frequency Units (kHz or MHz), Scroll Direction |
+| Network and Time | Wi-Fi, UTC Offset, PC Control, Load EiBi |
+| System | Calibration, Memory groups, Power and Sleep (Sleep Timer, Sleep Behaviour, Screen, Speaker, Wi-Fi power, Sleep now), Update, About |
 
-Holding the encoder goes back one level without saving. Every list starts with a **Back** row, and **Memory** and **Menu** lists end with **Exit**, which returns to the radio screen. Editors preview while you turn, push confirms and hold cancels. **Sleep Timer** (below **Mode**) and **Power** (in **System**) are described in [Power and Sleep Timer](#power-and-sleep-timer-v3s). A click on the About page does nothing. There is no Zoom Menu on the V3S.
+Holding the encoder goes back one level without saving. Every list starts with a **Back** row, and **Memory** and **Menu** lists end with **Exit**, which returns to the radio screen. Editors preview while you turn, push confirms and hold cancels. **Sleep Timer** and **Power** (both in **System → Power and Sleep**) are described in [Power and Sleep Timer](#power-and-sleep-timer-v3s). A click on the About page does nothing. There is no Zoom Menu on the V3S.
 
 On the radio screen the knob moves a focus ring over the elements: turn to move, click to open the one under the ring. Every element that shows information leads to its function. The web page (both boards) does the same: click the board name (About), the Wi-Fi badge or IP address (Wi-Fi), the clock or sync badge (Time zone), the battery (Power), the memory badge (System), the mode badge (mode buttons), the S-meter, RSSI and SNR (AGC), the stereo pill or the **BW** tile (Bandwidth), the station name (Memory sheet, or it starts FT8 when it says so), the BFO chip (BFO) and the spectrum (Waterfall card). Turning right goes through the station (Mode, Band, frequency, scale), how it is received, **Scan**, **Memory** and **Menu**, then the status bar, and wraps; turning left from Mode reaches the status bar. The order is:
 
