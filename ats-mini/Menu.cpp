@@ -86,38 +86,38 @@ Band *getCurrentBand() { return(&bands[bandIdx]); }
 // Main Menu
 //
 
-#define MENU_MODE         0
-#define MENU_BAND         1
-#define MENU_FT8VIEW      2
-#define MENU_FT8CLEAR     3
-#define MENU_VOLUME       4
-#define MENU_SEEK         5
-#define MENU_SCAN         6
-#define MENU_MEMORY       7
-#define MENU_SQUELCH      8
-#define MENU_BW           9
-#define MENU_AGC_ATT     10
-#define MENU_AVC         11
-#define MENU_SOFTMUTE    12
-#define MENU_SETTINGS    13
+#define MENU_BAND         0
+#define MENU_MODE         1
+#define MENU_VOLUME       2
+#define MENU_BW           3
+#define MENU_SEEK         4
+#define MENU_SCAN         5
+#define MENU_MEMORY       6
+#define MENU_SQUELCH      7
+#define MENU_AGC_ATT      8
+#define MENU_AVC          9
+#define MENU_SOFTMUTE     10
+#define MENU_FT8VIEW      11
+#define MENU_FT8CLEAR     12
+#define MENU_SETTINGS     13
 
 int8_t menuIdx = MENU_VOLUME;
 
 static const char *menu[] =
 {
-  "Mode",
   "Band",
-  "View",
-  "Clear Log",
+  "Mode",
   "Volume",
+  "Bandwidth",
   "Seek",
   "Scan",
   "Memory",
   "Squelch",
-  "Bandwidth",
   "AGC/ATTN",
   "AVC",
   "SoftMute",
+  "View",
+  "Clear Log",
   "Settings",
 };
 
@@ -148,22 +148,22 @@ static bool menuAvailable(int idx)
 //
 
 #define MENU_BRIGHTNESS   0
-#define MENU_CALIBRATION  1
-#define MENU_RDS          2
-#define MENU_UTCOFFSET    3
-#define MENU_FM_REGION    4
-#define MENU_THEME        5
-#define MENU_UI           6
-#define MENU_ZOOM         7
-#define MENU_SCROLL       8
+#define MENU_THEME        1
+#define MENU_UI           2
+#define MENU_ZOOM         3
+#define MENU_SCROLL       4
+#define MENU_CALIBRATION  5
+#define MENU_RDS          6
+#define MENU_FM_REGION    7
+#define MENU_UTCOFFSET    8
 #define MENU_SLEEP        9
 #define MENU_SLEEPMODE    10
 #define MENU_POWER        11
-#define MENU_LOADEIBI     12
-#define MENU_WIFIMODE     13
-#define MENU_STATION      14
-#define MENU_PSKR         15
-#define MENU_PCCTL        16
+#define MENU_WIFIMODE     12
+#define MENU_STATION      13
+#define MENU_PSKR         14
+#define MENU_PCCTL        15
+#define MENU_LOADEIBI     16
 #define MENU_ABOUT        17
 
 
@@ -172,22 +172,22 @@ int8_t settingsIdx = MENU_BRIGHTNESS;
 static const char *settings[] =
 {
   "Brightness",
-  "Calibration",
-  "RDS",
-  "UTC Offset",
-  "FM Region",
   "Theme",
   "UI Layout",
   "Zoom Menu",
   "Scroll Dir.",
+  "Calibration",
+  "RDS",
+  "FM Region",
+  "UTC Offset",
   "Sleep",
   "Sleep Mode",
   "Power",
-  "Load EiBi",
   "Wi-Fi",
   "Station",
   "PSK Report",
   "PC Control",
+  "Load EiBi",
   "About",
 };
 
