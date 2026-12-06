@@ -45,8 +45,8 @@ static const V3sItem v3sRootItems[] =
 static const V3sItem v3sReceiverItems[] =
 {
   {"Bandwidth", VI_BANDWIDTH, ACT_EDIT, CMD_BANDWIDTH},
-  {"AGC/ATT", VI_AGC, ACT_EDIT, CMD_AGC},
   {"Squelch", VI_SQUELCH, ACT_EDIT, CMD_SQUELCH},
+  {"AGC/ATT", VI_AGC, ACT_EDIT, CMD_AGC},
   {"Audio DSP", VI_AVC, ACT_PAGE, PG_DSP},
 };
 static const V3sItem v3sFt8Items[] =
@@ -78,22 +78,22 @@ static const V3sItem v3sDisplayItems[] =
   {"Brightness", VI_SUN, ACT_EDIT, CMD_BRT},
   {"Theme", VI_PALETTE, ACT_EDIT, CMD_THEME},
   {"Units", VI_VIEW, ACT_EDIT, CMD_FREQUNIT},
-  {"Sleep Behaviour", VI_POWER, ACT_EDIT, CMD_SLEEPMODE},
   {"Scroll Direction", VI_SCROLL, ACT_EDIT, CMD_SCROLL},
+  {"Sleep Behaviour", VI_POWER, ACT_EDIT, CMD_SLEEPMODE},
 };
 static const V3sItem v3sNetworkItems[] =
 {
   {"Wi-Fi", VI_WIFI, ACT_EDIT, CMD_WIFI},
   {"UTC Offset", VI_CLOCK, ACT_EDIT, CMD_UTCOFFSET},
-  {"Load EiBi", VI_DOWNLOAD, ACT_EIBI, 0},
   {"PC Control", VI_SEND, ACT_RIGCTL, 0},
+  {"Load EiBi", VI_DOWNLOAD, ACT_EIBI, 0},
 };
 static const V3sItem v3sSystemItems[] =
 {
-  {"Power", VI_POWER, ACT_PAGE, PG_POWER},
-  {"Memory groups", VI_MEMORY, ACT_PAGE, PG_GROUPSHOW},
   {"Calibration", VI_TARGET, ACT_PAGE, PG_CAL},
   {"FM", VI_RDS, ACT_PAGE, PG_FM},
+  {"Memory groups", VI_MEMORY, ACT_PAGE, PG_GROUPSHOW},
+  {"Power", VI_POWER, ACT_PAGE, PG_POWER},
   {"Update", VI_DOWNLOAD, ACT_UPDATE, 0},
   {"About", VI_INFO, ACT_ABOUT, 0},
 };

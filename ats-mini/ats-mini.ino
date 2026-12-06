@@ -1278,13 +1278,7 @@ void loop()
     needRedraw |= fold != 0;
   }
 
-  // Unused focus returns to the last used element
-  if(currentCmd == CMD_TABS && !pb1st.isPressed && (long)(currentTime - elapsedCommand) >= V3S_TABS_TIMEOUT)
-  {
-    uint8_t focus = v3sTabFocus;
-    v3sTabsFocus();
-    needRedraw |= v3sTabFocus != focus;
-  }
+  // The tab focus stays where the knob left it (no idle snap-back to the last tab)
 
   // A decoder stopped from elsewhere (web, serial) takes its content area with it
   if(currentCmd == CMD_CONTENT && ft8GetDigitalMode() == FT8_DIG_OFF) v3sContentDone();
