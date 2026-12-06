@@ -4,12 +4,21 @@
 
 | | Version | Online update and hoan.uk installer |
 |---|---|---|
-| 🌐 Latest beta the radio installs online | **v2.41-beta.2** (GitHub "Latest"), **not fully tested** | Yes |
+| 🌐 Latest beta the radio installs online | **v2.41-beta.3** (GitHub "Latest"), **not fully tested** | Yes |
 | ✋ Earlier beta | **v2.40** and older | No, by hand |
 
 The radio's online update and <https://hoan.uk/hardware/amberwave> follow only the release GitHub marks "Latest". Any other release, including a pre-release, is installed **by hand, at your own risk**.
 
-## What 2.41-beta.2 changes
+## What 2.41-beta.3 changes
+
+See "2.41-beta.3" in the [changelog](changelog.md):
+
+* V3S: CW decoding works again on air; "CW" and "CW text" are now one CW mode.
+* V3S: Auto SSTV starts the picture decoder when it hears an SSTV header (Menu > Receiver, on by default); SSTV tolerates tuning up to about 750 Hz off.
+* V3S: EiBi On Air lists the stations on air now, with band and language filters. Run Load EiBi once after updating; the download is fixed and shows why it failed.
+* V3S: the menu is regrouped in a more logical order.
+
+## What 2.41-beta.2 changed
 
 See "2.41-beta.2" in the [changelog](changelog.md):
 

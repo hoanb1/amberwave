@@ -2,7 +2,7 @@
 
 **Firmware for SI4732 radio receivers on ESP32-S3 and ESP32: FM, AM and SSB, digital-mode decoding and a built-in web page.**
 
-🧪 **All versions are beta** · 🌐 Online update: **v2.41-beta.2** · [Changelog](CHANGELOG.md) · [MIT licence](LICENSE)
+🧪 **All versions are beta** · 🌐 Online update: **v2.41-beta.3** · [Changelog](CHANGELOG.md) · [MIT licence](LICENSE)
 
 [⬇️ **Install**](https://hoan.uk/hardware/amberwave) · [📖 User guide](docs/source/manual.md) · [🔧 Hardware mod](#-hardware-mod-v3s-audio-wire-to-io11) · [⚠️ Cautions](docs/source/cautions.md)
 
@@ -41,7 +41,7 @@ The pinout differs from the original ATS-Mini receiver: check your board against
 | 🔋 | **Power** (V3S) | Screen, Wi-Fi, speaker and sleep timers, bedtime Sleep Timer |
 | 🎨 | **Themes** (V3S) | Amber, Lime, Ocean, Night red, Mono |
 
-🚧 **Beta, not confirmed on air:** NAVTEX and WEFAX receive (V3S) and PC control are in v2.41-beta.2.
+🚧 **Beta, not confirmed on air:** NAVTEX and WEFAX receive (V3S) and PC control are new since v2.41-beta.2.
 
 ## 🖥️ Screens (V3S)
 
@@ -78,12 +78,16 @@ There is no official or stable release yet.
 
 | | Version | How to get it |
 |---|---|---|
-| 🌐 Latest beta the radio installs online | [**v2.41-beta.2**](https://github.com/hoanb1/amberwave/releases/tag/v2.41-beta.2), **not fully tested** | hoan.uk installer, online update |
+| 🌐 Latest beta the radio installs online | [**v2.41-beta.3**](https://github.com/hoanb1/amberwave/releases/tag/v2.41-beta.3), **not fully tested** | hoan.uk installer, online update |
 | ✋ Earlier beta | [**v2.40**](https://github.com/hoanb1/amberwave/releases/tag/v2.40) | By hand (upload or USB) |
 
 The online update and the hoan.uk installer follow only the release GitHub marks **Latest**.
 
-**New in v2.41-beta.2:**
+**New in v2.41-beta.3:**
+
+* V3S: CW decoding fixed, one CW mode, Auto SSTV, EiBi On Air browser with band and language filters, fixed EiBi download, regrouped menu.
+
+**Also in v2.41-beta.2:**
 
 * New boot splash with an early backlight; V3S NAVTEX and WEFAX receive modes (beta, not confirmed on air); PC control (rigctld on port 4532, off by default).
 * Classic PA safety (30 s TX limit, PA confirmation `KY1` needed after every boot), battery USB-charging detection, no speaker auto-mute in digital modes, web low-RAM protection.

@@ -1,1 +1,0 @@
-V3S: Auto SSTV (Menu > Receiver, on by default). In LSB/USB the radio listens for an SSTV VIS header and starts the SSTV decoder on the tuned frequency without retuning, then returns when the picture is done or after 3 min without one.

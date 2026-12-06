@@ -4,6 +4,29 @@ The user manual is [here](https://github.com/hoanb1/amberwave/blob/main/docs/sou
 
 <!-- towncrier release notes start -->
 
+## 2.41-beta.3 (beta, not fully tested)
+
+Beta. This is the version radios install with the online update and the hoan.uk installer. All Amberwave versions are beta; there is no official release yet. See [Versions and beta](https://github.com/hoanb1/amberwave/blob/main/docs/source/versions.md).
+
+### Added
+
+- V3S: Auto SSTV (Menu > Receiver, on by default). In LSB/USB the radio listens for an SSTV VIS header and starts the SSTV decoder on the tuned frequency without retuning, then returns when the picture is done or after 3 min without one.
+- V3S: EiBi On Air (Menu > Receiver): browse the EiBi stations on air now, filter by band and language, and tune each with the knob. The stored schedule gained days, country and language: run Load EiBi once after updating.
+
+
+### Changed
+
+- Main menu and Settings submenu reordered into logical groups (tuning, receiver, digital, settings last); display, radio, power and network settings grouped.
+- V3S menu restructured: Sleep Timer and Sleep Behaviour moved into System → Power and Sleep, FM into Receiver, groups ordered by use.
+- V3S: "CW" and "CW text" are one Mode entry, CW: the narrow CW filter, the speaker on and the CW text decoder running. A band or memory saved in plain CW comes back as this CW.
+
+
+### Fixed
+
+- V3S/classic: SSTV decodes pictures sent up to about 750 Hz above the tuned frequency (a transmitter or reference crystal tens of ppm off).
+- V3S: CW decoding works again on air (the decoder's memory was moved back to the fast internal RAM).
+- V3S: Load EiBi works again (the download gave up after 5 milliseconds instead of 5 seconds), and when it fails the menu row now says why.
+
 ## 2.41-beta.2 (beta, not fully tested)
 
 Beta. This is the version radios install with the online update and the hoan.uk installer. All Amberwave versions are beta; there is no official release yet. See [Versions and beta](https://github.com/hoanb1/amberwave/blob/main/docs/source/versions.md).

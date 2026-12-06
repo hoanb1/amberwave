@@ -1,1 +1,0 @@
-V3S/classic: SSTV decodes pictures sent up to about 750 Hz above the tuned frequency (a transmitter or reference crystal tens of ppm off). A PortaPack was heard 620 Hz high and decoded nothing before.
