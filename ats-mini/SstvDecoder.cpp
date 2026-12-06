@@ -272,10 +272,51 @@ void Decoder::startImage(Mode m, float off, uint32_t from, double firstSync)
 void Decoder::fit(double *base, double *period)
 {
   const double nominal = modeInfo(curMode).lineMs * SPM;
+  const double maxSlope = nominal * 0.006;
   double b = startPos, p = nominal;
   double limit = 1e9;
+  int firstPass = 0;
 
-  for (int pass = 0; pass < 3; pass++) {
+  // Robust start on a noisy signal: a few false syncs pull a least-squares line askew (on air the slant
+  // came out anywhere from -1075 to +2859 ppm for one transmitter at -1281). The slope most pairs of
+  // syncs agree on, then the median offset, then least squares on the syncs within 3 ms and 1 ms of it
+  {
+    static const int BINS = 129;
+    static uint16_t votes[BINS];
+    const double binW = 2.0 * maxSlope / (BINS - 1);
+    memset(votes, 0, sizeof(votes));
+    int n = 0, pairs = 0;
+    for (int i = 0; i < nextLine; i++) {
+      if (syncPos[i] < 0) continue;
+      n++;
+      for (int j = i + 6; j < nextLine; j++) {
+        if (syncPos[j] < 0) continue;
+        double s = (syncPos[j] - syncPos[i]) / (j - i) - nominal;
+        int k = (int)lround((s + maxSlope) / binW);
+        if (k < 0 || k >= BINS) continue;
+        votes[k]++;
+        pairs++;
+      }
+    }
+    if (n >= 8 && pairs >= 12) {
+      // Peak of the vote, smoothed over 3 bins
+      int best = 1;
+      for (int k = 1; k < BINS - 1; k++)
+        if (votes[k - 1] + votes[k] + votes[k + 1] > votes[best - 1] + votes[best] + votes[best + 1]) best = k;
+      double slope = best * binW - maxSlope;
+      static float resid[MAX_HEIGHT];
+      int m = 0;
+      for (int i = 0; i < nextLine; i++)
+        if (syncPos[i] >= 0) resid[m++] = (float)(syncPos[i] - i * (nominal + slope));
+      std::nth_element(resid, resid + m / 2, resid + m);
+      p = nominal + slope;
+      b = resid[m / 2];
+      limit = 3.0 * SPM;
+      firstPass = 1;
+    }
+  }
+
+  for (int pass = firstPass; pass < 3; pass++) {
     double n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
     int lo = MAX_HEIGHT, hi = -1;
     for (int i = 0; i < nextLine; i++) {
@@ -290,7 +331,6 @@ void Decoder::fit(double *base, double *period)
     double slope = 0;
     double den = n * sxx - sx * sx;
     if (n >= 4 && hi - lo >= 3 && den > 0) slope = (n * sxy - sx * sy) / den;
-    double maxSlope = nominal * 0.006;
     if (slope > maxSlope) slope = maxSlope;
     if (slope < -maxSlope) slope = -maxSlope;
     p = nominal + slope;
