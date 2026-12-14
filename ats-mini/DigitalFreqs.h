@@ -25,7 +25,7 @@ static constexpr DigitalFreq DIGITAL_FREQS[] =
   { 28074, 28180,   0 },
 };
 
-// Usual SSTV calling frequencies (USB) of a row, 0: none
+// Usual SSTV calling frequencies of a row (LSB on 40M, USB on 20M), 0: none
 static inline uint16_t sstvDialKhz(int row)
 {
   return row == 2 ? 7171 : row == 4 ? 14230 : 0;

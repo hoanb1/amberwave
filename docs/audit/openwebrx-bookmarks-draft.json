@@ -1,0 +1,642 @@
+[
+ {
+  "name": "NAVTEX 490",
+  "frequency": 489000,
+  "modulation": "usb"
+ },
+ {
+  "name": "NAVTEX 518",
+  "frequency": 517000,
+  "modulation": "usb"
+ },
+ {
+  "name": "VOV1 MW 1071",
+  "frequency": 1071000,
+  "modulation": "am"
+ },
+ {
+  "name": "VOV MW 1242",
+  "frequency": 1242000,
+  "modulation": "am"
+ },
+ {
+  "name": "WSPR 160m",
+  "frequency": 1836600,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 160m",
+  "frequency": 1840000,
+  "modulation": "usb"
+ },
+ {
+  "name": "160m JS8 1.842",
+  "frequency": 1842000,
+  "modulation": "usb"
+ },
+ {
+  "name": "Distress 2182",
+  "frequency": 2182000,
+  "modulation": "usb"
+ },
+ {
+  "name": "BPM/WWV 2.500",
+  "frequency": 2500000,
+  "modulation": "am"
+ },
+ {
+  "name": "VOLMET HK/Tokyo 2863",
+  "frequency": 2863000,
+  "modulation": "usb"
+ },
+ {
+  "name": "VOLMET BKK/India 2965",
+  "frequency": 2965000,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 80m",
+  "frequency": 3568600,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 80m",
+  "frequency": 3573000,
+  "modulation": "usb"
+ },
+ {
+  "name": "80m JS8 3.578",
+  "frequency": 3578000,
+  "modulation": "usb"
+ },
+ {
+  "name": "JMH Tokyo 3620.6",
+  "frequency": 3620600,
+  "modulation": "usb"
+ },
+ {
+  "name": "80m SSTV 3.730",
+  "frequency": 3730000,
+  "modulation": "lsb"
+ },
+ {
+  "name": "Distress 4125",
+  "frequency": 4125000,
+  "modulation": "usb"
+ },
+ {
+  "name": "XSQ Guangzhou 4197.85",
+  "frequency": 4197850,
+  "modulation": "usb"
+ },
+ {
+  "name": "NAVTEX 4209.5",
+  "frequency": 4208500,
+  "modulation": "usb"
+ },
+ {
+  "name": "XSQ Guangzhou 4384",
+  "frequency": 4384000,
+  "modulation": "usb"
+ },
+ {
+  "name": "RWM Moscow 4996",
+  "frequency": 4996000,
+  "modulation": "am"
+ },
+ {
+  "name": "WWV 5 MHz",
+  "frequency": 5000000,
+  "modulation": "am"
+ },
+ {
+  "name": "VOLMET China 5673",
+  "frequency": 5673000,
+  "modulation": "usb"
+ },
+ {
+  "name": "HLL2 Seoul 5855.6",
+  "frequency": 5855600,
+  "modulation": "usb"
+ },
+ {
+  "name": "Distress 6215",
+  "frequency": 6215000,
+  "modulation": "usb"
+ },
+ {
+  "name": "XSQ Guangzhou 6510",
+  "frequency": 6510000,
+  "modulation": "usb"
+ },
+ {
+  "name": "VOLMET BKK/SIN 6676",
+  "frequency": 6676000,
+  "modulation": "usb"
+ },
+ {
+  "name": "VOLMET Pacific 6679",
+  "frequency": 6679000,
+  "modulation": "usb"
+ },
+ {
+  "name": "Bangkok Meteo 6765.1",
+  "frequency": 6765100,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 40m",
+  "frequency": 7038600,
+  "modulation": "usb"
+ },
+ {
+  "name": "40m PSK31 7.040",
+  "frequency": 7040000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 40m",
+  "frequency": 7074000,
+  "modulation": "usb"
+ },
+ {
+  "name": "40m JS8 7.078",
+  "frequency": 7078000,
+  "modulation": "usb"
+ },
+ {
+  "name": "40m SSTV 7.171",
+  "frequency": 7171000,
+  "modulation": "lsb"
+ },
+ {
+  "name": "VOV World 7220",
+  "frequency": 7220000,
+  "modulation": "am"
+ },
+ {
+  "name": "VOV World SE Asia 7285",
+  "frequency": 7285000,
+  "modulation": "am"
+ },
+ {
+  "name": "HSW64 Bangkok 7393.1",
+  "frequency": 7393100,
+  "modulation": "usb"
+ },
+ {
+  "name": "HLL2 Seoul 7431.6",
+  "frequency": 7431600,
+  "modulation": "usb"
+ },
+ {
+  "name": "VOV1 SW 7435",
+  "frequency": 7435000,
+  "modulation": "am"
+ },
+ {
+  "name": "JMH Tokyo 7793.1",
+  "frequency": 7793100,
+  "modulation": "usb"
+ },
+ {
+  "name": "DDK3 Hamburg 7878.1",
+  "frequency": 7878100,
+  "modulation": "usb"
+ },
+ {
+  "name": "VN Coast Radio 7906",
+  "frequency": 7906000,
+  "modulation": "usb"
+ },
+ {
+  "name": "Distress 8291",
+  "frequency": 8291000,
+  "modulation": "usb"
+ },
+ {
+  "name": "Vishipel weather 8294",
+  "frequency": 8294000,
+  "modulation": "usb"
+ },
+ {
+  "name": "XSQ Guangzhou 8410.6",
+  "frequency": 8410600,
+  "modulation": "usb"
+ },
+ {
+  "name": "NMC Pt Reyes 8680.1",
+  "frequency": 8680100,
+  "modulation": "usb"
+ },
+ {
+  "name": "Bangkok Meteo 8743",
+  "frequency": 8743000,
+  "modulation": "usb"
+ },
+ {
+  "name": "HCMC Radio 8812",
+  "frequency": 8812000,
+  "modulation": "usb"
+ },
+ {
+  "name": "VOLMET Pacific 8828",
+  "frequency": 8828000,
+  "modulation": "usb"
+ },
+ {
+  "name": "VOLMET China 8849",
+  "frequency": 8849000,
+  "modulation": "usb"
+ },
+ {
+  "name": "HLL2 Seoul 9163.1",
+  "frequency": 9163100,
+  "modulation": "usb"
+ },
+ {
+  "name": "Taiwan RTI English 9405",
+  "frequency": 9405000,
+  "modulation": "am"
+ },
+ {
+  "name": "CRI Vietnamese 9550",
+  "frequency": 9550000,
+  "modulation": "am"
+ },
+ {
+  "name": "KBS World 9570",
+  "frequency": 9570000,
+  "modulation": "am"
+ },
+ {
+  "name": "VOV1 SW 9635",
+  "frequency": 9635000,
+  "modulation": "am"
+ },
+ {
+  "name": "KBS World 9640",
+  "frequency": 9640000,
+  "modulation": "am"
+ },
+ {
+  "name": "RFI Vietnamese 9650",
+  "frequency": 9650000,
+  "modulation": "am"
+ },
+ {
+  "name": "Dap Loi Song Nui 9670",
+  "frequency": 9670000,
+  "modulation": "am"
+ },
+ {
+  "name": "Taiwan RTI VN 9695",
+  "frequency": 9695000,
+  "modulation": "am"
+ },
+ {
+  "name": "KBS World 9770",
+  "frequency": 9770000,
+  "modulation": "am"
+ },
+ {
+  "name": "FEBC Vietnamese 9795",
+  "frequency": 9795000,
+  "modulation": "am"
+ },
+ {
+  "name": "VOV World Europe 9835",
+  "frequency": 9835000,
+  "modulation": "am"
+ },
+ {
+  "name": "VOV World Asia 9840",
+  "frequency": 9840000,
+  "modulation": "am"
+ },
+ {
+  "name": "KVM70 Honolulu 9980.6",
+  "frequency": 9980600,
+  "modulation": "usb"
+ },
+ {
+  "name": "RWM Moscow 9996",
+  "frequency": 9996000,
+  "modulation": "am"
+ },
+ {
+  "name": "WWV 10 MHz",
+  "frequency": 10000000,
+  "modulation": "am"
+ },
+ {
+  "name": "30m JS8 10.130",
+  "frequency": 10130000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 30m",
+  "frequency": 10136000,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 30m",
+  "frequency": 10138700,
+  "modulation": "usb"
+ },
+ {
+  "name": "VMC Australia 11028.1",
+  "frequency": 11028100,
+  "modulation": "usb"
+ },
+ {
+  "name": "VOLMET BKK/SIN 11387",
+  "frequency": 11387000,
+  "modulation": "usb"
+ },
+ {
+  "name": "TWR Vietnamese 11550",
+  "frequency": 11550000,
+  "modulation": "am"
+ },
+ {
+  "name": "VOV relays 11720",
+  "frequency": 11720000,
+  "modulation": "am"
+ },
+ {
+  "name": "NHK Japanese 11815",
+  "frequency": 11815000,
+  "modulation": "am"
+ },
+ {
+  "name": "VOV World Europe 11885",
+  "frequency": 11885000,
+  "modulation": "am"
+ },
+ {
+  "name": "NHK English 11920",
+  "frequency": 11920000,
+  "modulation": "am"
+ },
+ {
+  "name": "VOV World Asia 12020",
+  "frequency": 12020000,
+  "modulation": "am"
+ },
+ {
+  "name": "Distress 12290",
+  "frequency": 12290000,
+  "modulation": "usb"
+ },
+ {
+  "name": "Vishipel weather 12359",
+  "frequency": 12359000,
+  "modulation": "usb"
+ },
+ {
+  "name": "XSQ Guangzhou 12627.35",
+  "frequency": 12627350,
+  "modulation": "usb"
+ },
+ {
+  "name": "NMC Pt Reyes 12784.1",
+  "frequency": 12784100,
+  "modulation": "usb"
+ },
+ {
+  "name": "VOLMET Pacific 13282",
+  "frequency": 13282000,
+  "modulation": "usb"
+ },
+ {
+  "name": "VOLMET China 13285",
+  "frequency": 13285000,
+  "modulation": "usb"
+ },
+ {
+  "name": "NHK World 13705",
+  "frequency": 13705000,
+  "modulation": "am"
+ },
+ {
+  "name": "Taiwan RTI 13825",
+  "frequency": 13825000,
+  "modulation": "am"
+ },
+ {
+  "name": "VMC Australia 13918.1",
+  "frequency": 13918100,
+  "modulation": "usb"
+ },
+ {
+  "name": "JMH Tokyo 13986.6",
+  "frequency": 13986600,
+  "modulation": "usb"
+ },
+ {
+  "name": "20m PSK31 14.070",
+  "frequency": 14070000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 20m",
+  "frequency": 14074000,
+  "modulation": "usb"
+ },
+ {
+  "name": "20m JS8 14.078",
+  "frequency": 14078000,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 20m",
+  "frequency": 14095600,
+  "modulation": "usb"
+ },
+ {
+  "name": "NCDXF beacons 14.100",
+  "frequency": 14100000,
+  "modulation": "usb"
+ },
+ {
+  "name": "20m SSTV 14.230",
+  "frequency": 14230000,
+  "modulation": "usb"
+ },
+ {
+  "name": "RWM Moscow 14996",
+  "frequency": 14996000,
+  "modulation": "am"
+ },
+ {
+  "name": "WWV 15 MHz",
+  "frequency": 15000000,
+  "modulation": "am"
+ },
+ {
+  "name": "All India Radio 15260",
+  "frequency": 15260000,
+  "modulation": "am"
+ },
+ {
+  "name": "NHK Japanese 15280",
+  "frequency": 15280000,
+  "modulation": "am"
+ },
+ {
+  "name": "Taiwan RTI 15320",
+  "frequency": 15320000,
+  "modulation": "am"
+ },
+ {
+  "name": "All India Radio 15410",
+  "frequency": 15410000,
+  "modulation": "am"
+ },
+ {
+  "name": "Distress 16420",
+  "frequency": 16420000,
+  "modulation": "usb"
+ },
+ {
+  "name": "NHK Japanese 17810",
+  "frequency": 17810000,
+  "modulation": "am"
+ },
+ {
+  "name": "FT8 17m",
+  "frequency": 18100000,
+  "modulation": "usb"
+ },
+ {
+  "name": "17m JS8 18.104",
+  "frequency": 18104000,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 17m",
+  "frequency": 18104600,
+  "modulation": "usb"
+ },
+ {
+  "name": "NCDXF beacons 18.110",
+  "frequency": 18110000,
+  "modulation": "usb"
+ },
+ {
+  "name": "WWV 20 MHz",
+  "frequency": 20000000,
+  "modulation": "am"
+ },
+ {
+  "name": "FT8 15m",
+  "frequency": 21074000,
+  "modulation": "usb"
+ },
+ {
+  "name": "15m JS8 21.078",
+  "frequency": 21078000,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 15m",
+  "frequency": 21094600,
+  "modulation": "usb"
+ },
+ {
+  "name": "NCDXF beacons 21.150",
+  "frequency": 21150000,
+  "modulation": "usb"
+ },
+ {
+  "name": "15m SSTV 21.340",
+  "frequency": 21340000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 12m",
+  "frequency": 24915000,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 12m",
+  "frequency": 24924600,
+  "modulation": "usb"
+ },
+ {
+  "name": "NCDXF beacons 24.930",
+  "frequency": 24930000,
+  "modulation": "usb"
+ },
+ {
+  "name": "WWV 25.000",
+  "frequency": 25000000,
+  "modulation": "am"
+ },
+ {
+  "name": "FT8 10m",
+  "frequency": 28074000,
+  "modulation": "usb"
+ },
+ {
+  "name": "10m JS8 28.078",
+  "frequency": 28078000,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 10m",
+  "frequency": 28124600,
+  "modulation": "usb"
+ },
+ {
+  "name": "NCDXF beacons 28.200",
+  "frequency": 28200000,
+  "modulation": "usb"
+ },
+ {
+  "name": "10m SSTV 28.680",
+  "frequency": 28680000,
+  "modulation": "usb"
+ },
+ {
+  "name": "VOH 87.7",
+  "frequency": 87700000,
+  "modulation": "wfm"
+ },
+ {
+  "name": "VOV Traffic 91",
+  "frequency": 91000000,
+  "modulation": "wfm"
+ },
+ {
+  "name": "VOH Traffic 95.6",
+  "frequency": 95600000,
+  "modulation": "wfm"
+ },
+ {
+  "name": "VOV2",
+  "frequency": 96500000,
+  "modulation": "wfm"
+ },
+ {
+  "name": "VOH 99.9",
+  "frequency": 99900000,
+  "modulation": "wfm"
+ },
+ {
+  "name": "VOV1 Hanoi / Da Nang",
+  "frequency": 100000000,
+  "modulation": "wfm"
+ },
+ {
+  "name": "VOV3",
+  "frequency": 102700000,
+  "modulation": "wfm"
+ },
+ {
+  "name": "RS41 Sonde Hanoi 403.000",
+  "frequency": 403000000,
+  "modulation": "sonde-rs41"
+ }
+]
