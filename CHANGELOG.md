@@ -4,6 +4,14 @@ The user manual is [here](https://github.com/hoanb1/amberwave/blob/main/docs/sou
 
 <!-- towncrier release notes start -->
 
+## 2.41-beta.7 (beta, not fully tested)
+
+Beta. Online update and hoan.uk installer follow the release marked Latest. See [Versions and beta](https://github.com/hoanb1/amberwave/blob/main/docs/source/versions.md).
+
+### Changed
+
+- Frequency audit of the built-in tables (documentation only; a wrong SSTV comment fixed). No firmware behaviour change.
+
 ## 2.41-beta.6 (beta, not fully tested)
 
 Beta. Online update and hoan.uk installer follow the release marked Latest. See [Versions and beta](https://github.com/hoanb1/amberwave/blob/main/docs/source/versions.md).
