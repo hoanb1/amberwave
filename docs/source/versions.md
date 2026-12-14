@@ -17,7 +17,7 @@ See "2.41-beta.7" in the [changelog](changelog.md):
 
 ## What 2.41-beta.6 changes
 
-See "2.41-beta.7" in the [changelog](changelog.md):
+See "2.41-beta.6" in the [changelog](changelog.md):
 
 * Fixed: V3S Memory list right column no longer repeats the frequency.
 
