@@ -20,6 +20,7 @@ struct V3sRow
   char value[40];
   uint8_t icon;          // V3sIconId
   uint8_t flags;         // V3ROW_*
+  uint16_t slot;         // memory slot number (1-based) for its own column, 0 = none
 };
 
 struct V3sNumber

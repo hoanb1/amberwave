@@ -110,7 +110,17 @@ static void drawList(uint16_t cmd)
     V3sIconId rowIcon = saved ? VI_CHECK : edited ? VI_PENCIL : (V3sIconId)row.icon;
     v3sIcon(rowIcon, 14, y + 4, focus ? text : saved ? V3C_GOOD : edited ? V3C_AMBER : text);
 
-    int nameW = v3sText(40, y + 16, row.name, VF_13X, text, V3_LEFT, 170);
+    // Memory slot number: own right-aligned column, dimmer, so it never touches the frequency
+    int nameX = 40, nameMax = 170;
+    if(row.slot)
+    {
+      char num[8];
+      snprintf(num, sizeof(num), "%u", (unsigned)row.slot);
+      v3sText(62, y + 16, num, VF_115B, focus ? text : V3C_MUTED, V3_RIGHT, 26);
+      nameX = 68;
+      nameMax = 150;
+    }
+    int nameW = v3sText(nameX, y + 16, row.name, VF_13X, text, V3_LEFT, nameMax);
     v3sText(298, y + 16, row.value, VF_115B, value, V3_RIGHT, 250 - nameW);
   }
 

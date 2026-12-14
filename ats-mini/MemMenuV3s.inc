@@ -439,14 +439,14 @@ static void v3sMemRename()
 
 static void v3sMemStation(V3sRow &r, uint32_t freqHz, uint8_t mode, uint8_t band, uint8_t dig, int bwIdx, int slot)
 {
-  char freq[16], number[4] = "";
+  char freq[16];
   memListFreq(freq, sizeof(freq), freqHz, mode, band);
-  if(slot >= 0) snprintf(number, sizeof(number), "%d ", slot + 1);
+  r.slot = slot >= 0 ? slot + 1 : 0;
   const char *what = dig == FT8_DIG_FT8 ? "FT8" : dig == FT8_DIG_FT4 ? "FT4" : dig == FT8_DIG_SSTV ? "SSTV" :
                      dig == FT8_DIG_CW ? "CW" : dig == FT8_DIG_RTTY ? "RTTY" :
                      dig == FT8_DIG_NAVTEX ? "NAVTEX" : dig == FT8_DIG_WEFAX ? "WEFAX" :
                      mode == USB && !bwIdx ? "CW" : mode < getTotalModes() ? bandModeDesc[mode] : "?";
-  snprintf(r.name, sizeof(r.name), "%s%s %s %s", number, freq, memListUnit(freqHz, band), what);
+  snprintf(r.name, sizeof(r.name), "%s %s %s", freq, memListUnit(freqHz, band), what);
 }
 
 // A name without the frequency tokens ("15m JS8 21.078" -> "15m JS8"): the left column has the frequency
@@ -485,7 +485,7 @@ static void v3sMemSlotRow(int slot, V3sRow &r)
 {
   const Memory &m = memories[slot];
   r.icon = VI_MEMORY;
-  if(!m.freq) { snprintf(r.name, sizeof(r.name), "%d - - - empty", slot + 1); return; }
+  if(!m.freq) { r.slot = slot + 1; strlcpy(r.name, "- - - empty", sizeof(r.name)); return; }
   const MemoryExtra *x = memoryExtra(slot);
   v3sMemStation(r, m.freq, m.mode, m.band, x && x->dig ? x->dig - 1 : FT8_DIG_OFF, x ? x->bwIdx : -1, slot);
   // Right column: ON AIR or the EiBi broadcast time; no match keeps a name the user gave, else empty
