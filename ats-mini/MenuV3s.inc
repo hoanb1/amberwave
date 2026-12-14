@@ -1218,6 +1218,7 @@ void v3sListRow(uint16_t cmd, int pos, V3sRow &r)
   r.name[0] = r.value[0] = '\0';
   r.icon = VI_BACK;
   r.flags = 0;
+  r.slot = 0;
 
   if(cmd == CMD_STATION) { stationEditListRow(pos, r); return; }
 
