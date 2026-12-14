@@ -449,6 +449,37 @@ static void v3sMemStation(V3sRow &r, uint32_t freqHz, uint8_t mode, uint8_t band
   snprintf(r.name, sizeof(r.name), "%s%s %s %s", number, freq, memListUnit(freqHz, band), what);
 }
 
+// A name without the frequency tokens ("15m JS8 21.078" -> "15m JS8"): the left column has the frequency
+static void v3sNameNoFreq(char *s)
+{
+  char out[40];
+  size_t n = 0;
+  for(char *tok = s ; *tok ; )
+  {
+    while(*tok == ' ') tok++;
+    char *end = tok;
+    while(*end && *end != ' ') end++;
+    size_t len = end - tok, digits = 0;
+    bool num = len > 0;
+    for(size_t i = 0 ; i < len ; i++)
+    {
+      if(tok[i] >= '0' && tok[i] <= '9') digits++;
+      else if(tok[i] != '.' && tok[i] != ',') num = false;
+    }
+    bool unit = len == 3 && (!strncasecmp(tok, "MHz", 3) || !strncasecmp(tok, "kHz", 3));
+    bool freq = (num && digits && (digits >= 4 || memchr(tok, '.', len))) || unit;
+    if(len && !freq && n + len + 2 < sizeof(out))
+    {
+      if(n) out[n++] = ' ';
+      memcpy(out + n, tok, len);
+      n += len;
+    }
+    tok = end;
+  }
+  out[n] = '\0';
+  strlcpy(s, out, 40);
+}
+
 // One memory slot: station and name, or empty
 static void v3sMemSlotRow(int slot, V3sRow &r)
 {
@@ -460,7 +491,7 @@ static void v3sMemSlotRow(int slot, V3sRow &r)
   // Right column: ON AIR or the EiBi broadcast time; no match keeps a name the user gave, else empty
   if(!eibiMemSchedule(m.freq, r.value, sizeof(r.value)))
   {
-    if((x && x->name[0]) || m.name[0]) memoryName(slot, r.value, sizeof(r.value));
+    if((x && x->name[0]) || m.name[0]) { memoryName(slot, r.value, sizeof(r.value)); v3sNameNoFreq(r.value); }
     else r.value[0] = '\0';
   }
 }
@@ -493,6 +524,7 @@ static void v3sMemRow(int pos, V3sRow &r)
   }
   if(p.flags & PRESET_EDITED) r.flags |= V3ROW_EDITED;
   strlcpy(r.value, p.name, sizeof(r.value));
+  v3sNameNoFreq(r.value);
 }
 
 const char *v3sMemStatus(char *right, size_t size)
