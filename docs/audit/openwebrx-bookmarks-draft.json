@@ -1,0 +1,172 @@
+[
+ {
+  "name": "RS41 Sonde Hanoi 403.000",
+  "frequency": 403000000,
+  "modulation": "sonde-rs41"
+ },
+ {
+  "name": "WWV 5 MHz",
+  "frequency": 5000000,
+  "modulation": "am"
+ },
+ {
+  "name": "WWV 10 MHz",
+  "frequency": 10000000,
+  "modulation": "am"
+ },
+ {
+  "name": "WWV 15 MHz",
+  "frequency": 15000000,
+  "modulation": "am"
+ },
+ {
+  "name": "WWV 20 MHz",
+  "frequency": 20000000,
+  "modulation": "am"
+ },
+ {
+  "name": "RWM Moscow 4996",
+  "frequency": 4996000,
+  "modulation": "am"
+ },
+ {
+  "name": "RWM Moscow 9996",
+  "frequency": 9996000,
+  "modulation": "am"
+ },
+ {
+  "name": "RWM Moscow 14996",
+  "frequency": 14996000,
+  "modulation": "am"
+ },
+ {
+  "name": "NAVTEX 518",
+  "frequency": 517000,
+  "modulation": "usb"
+ },
+ {
+  "name": "NAVTEX 490",
+  "frequency": 489000,
+  "modulation": "usb"
+ },
+ {
+  "name": "NAVTEX 4209.5",
+  "frequency": 4208500,
+  "modulation": "usb"
+ },
+ {
+  "name": "NCDXF beacons 14.100",
+  "frequency": 14100000,
+  "modulation": "usb"
+ },
+ {
+  "name": "NCDXF beacons 18.110",
+  "frequency": 18110000,
+  "modulation": "usb"
+ },
+ {
+  "name": "NCDXF beacons 21.150",
+  "frequency": 21150000,
+  "modulation": "usb"
+ },
+ {
+  "name": "NCDXF beacons 24.930",
+  "frequency": 24930000,
+  "modulation": "usb"
+ },
+ {
+  "name": "NCDXF beacons 28.200",
+  "frequency": 28200000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 160m",
+  "frequency": 1840000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 80m",
+  "frequency": 3573000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 40m",
+  "frequency": 7074000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 30m",
+  "frequency": 10136000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 20m",
+  "frequency": 14074000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 17m",
+  "frequency": 18100000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 15m",
+  "frequency": 21074000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 12m",
+  "frequency": 24915000,
+  "modulation": "usb"
+ },
+ {
+  "name": "FT8 10m",
+  "frequency": 28074000,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 160m",
+  "frequency": 1836600,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 80m",
+  "frequency": 3568600,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 40m",
+  "frequency": 7038600,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 30m",
+  "frequency": 10138700,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 20m",
+  "frequency": 14095600,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 17m",
+  "frequency": 18104600,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 15m",
+  "frequency": 21094600,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 12m",
+  "frequency": 24924600,
+  "modulation": "usb"
+ },
+ {
+  "name": "WSPR 10m",
+  "frequency": 28124600,
+  "modulation": "usb"
+ }
+]

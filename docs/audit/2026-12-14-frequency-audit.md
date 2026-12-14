@@ -113,3 +113,9 @@ Limits: eibispace.de TLS certificate expired, WebFetch failed and ignoring the c
 | Menu.cpp bands[] 47-80: all 28 rows | Menu.cpp:50-78 | edges/defaults/modes/steps | ITU edges, IARU R3, FT8 dial freqs (1840,3573,7074,10136,14074,18100,21074,24915,28074 all correct); CB default 27135 = channel 15 | OK | no clear mistakes (edges widened to scale marks as documented) |
 | webui BANDS | webui/index.html:855 | 28 entries | compared with Menu.cpp: same order, names and edges (VHF shows 64-108 MHz = 6400-10800) | OK | - |
 | other hard-coded freq lists in webui vs DigitalFreqs.h | not done | | out of time/budget | UNSURE | not audited |
+
+## RTL-SDR / OpenWebRX follow-up (sontay.hoan.uk, 192.168.6.15)
+- The live receiver holds the RTL-SDR, and `/var/lib/openwebrx/bookmarks.json` is root-owned with one entry (RS41 403.002 MHz). No scan was run and nothing was written there: that needs the service stopped or sudo, and the site is public.
+- SondeHub (last 30 days, 800 km around Hanoi): 20 RS41 sondes on 403.0 MHz and 1 on 402.9; no DFM/M20 or other frequencies. So the one sonde bookmark should be 403.000 (current 403.002 also works within the decoder range).
+- `docs/audit/openwebrx-bookmarks-draft.json`: ready-to-install bookmarks (sonde, WWV, RWM, NAVTEX, NCDXF, FT8, WSPR dials), only entries marked OK above. Not installed.
+- The SI4732 cannot receive 403 MHz, so the radiosonde adds no preset to the ESP32 firmware.
