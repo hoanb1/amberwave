@@ -4,6 +4,14 @@ The user manual is [here](https://github.com/hoanb1/amberwave/blob/main/docs/sou
 
 <!-- towncrier release notes start -->
 
+## 2.41-beta.5 (beta, not fully tested)
+
+Beta. Online update and hoan.uk installer follow the release marked Latest. See [Versions and beta](https://github.com/hoanb1/amberwave/blob/main/docs/source/versions.md).
+
+### Added
+
+- V3S Memory list: the right column shows ON AIR or the EiBi broadcast time (H:MM-H:MM) of the memory frequency, empty when EiBi has none (a name you gave it is kept). Slot numbers have no leading zero.
+
 ## 2.41-beta.4 (beta, not fully tested)
 
 Beta. This is the version radios install with the online update and the hoan.uk installer. All Amberwave versions are beta; there is no official release yet. See [Versions and beta](https://github.com/hoanb1/amberwave/blob/main/docs/source/versions.md).
