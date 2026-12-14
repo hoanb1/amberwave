@@ -137,3 +137,10 @@ Second source: the OpenWebRX server's `eibi.json` (EiBi schedule, file dated 202
 - 720 Vishipel 7903: still no source.
 - eibispace.de itself was not fetched (certificate error); the EiBi data used is the copy on the OpenWebRX server. No RTL-SDR scan was done; the shared SDR is managed by sdr-arbiter and was left alone.
 - No firmware value changed in this follow-up, so no rebuild was needed (last build: V3S and classic passed at the first commit).
+
+## On-air scan (2026-12-14 06:18-06:20 UTC, RTL-SDR Blog V4 on 192.168.6.15)
+Owner-authorised. Stopped (all were active before, state recorded): `sdr-arbiter`, `satnogs-client`, `openwebrx`, `soapysdr-server`, and `adsb-rx` (dump1090 held the dongle; it is started by the arbiter). Restored in the order soapysdr-server, openwebrx, satnogs-client, adsb-rx, sdr-arbiter last; all five checked active afterwards. `sdrplay` and `satnogs-web` were not touched. The scan dir was removed from the host; nothing else changed there.
+Method: `rtl_power` 1 kHz bins, 20 s each, around 2.8-3.0, 5.9-6.2, 6.6-6.8, 7.2-7.5, 7.85-7.95, 8.78-8.9, 9.5-9.7, 11.6-11.9 MHz; peak within +-3 kHz of the preset against the median floor.
+- Result: only VOLMET 2863 (HK/Tokyo, continuous) stood out, +8 dB; all other targets sat at the noise floor (+-1 dB), including the continuous VOLMET 6676, 6679, 8828, 8849, so the antenna/time of day (daytime in the Far East) was too weak to judge by absence.
+- CRI English (EiBi 16:00-18:00 UTC), Vatican 9580 (23:15 UTC) and the Vietnamese coast slots were off air at 06:18 UTC, so the scan cannot decide those rows.
+- UNSURE shortwave/utility rows: about 50 before the EiBi pass, 7 after it (502, 508, 500, 501, 503, 504, 720), still 7 after the scan. No firmware change, no rebuild. To settle the rest: scan at 16:00-18:00 UTC (CRI English on 6060/6090/7325/7420) and 23:15 UTC (Vatican 9580/7300).
