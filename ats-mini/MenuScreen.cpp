@@ -116,9 +116,9 @@ static void drawList(uint16_t cmd)
     {
       char num[8];
       snprintf(num, sizeof(num), "%u", (unsigned)row.slot);
-      v3sText(62, y + 16, num, VF_115B, focus ? text : V3C_MUTED, V3_RIGHT, 26);
+      v3sText(34, y + 16, num, VF_115B, focus ? text : V3C_MUTED, V3_LEFT, 24);
       nameX = 68;
-      nameMax = 150;
+      nameMax = 160;
     }
     int nameW = v3sText(nameX, y + 16, row.name, VF_13X, text, V3_LEFT, nameMax);
     v3sText(298, y + 16, row.value, VF_115B, value, V3_RIGHT, 250 - nameW);
