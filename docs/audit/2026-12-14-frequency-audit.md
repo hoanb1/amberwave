@@ -119,3 +119,13 @@ Limits: eibispace.de TLS certificate expired, WebFetch failed and ignoring the c
 - SondeHub (last 30 days, 800 km around Hanoi): 20 RS41 sondes on 403.0 MHz and 1 on 402.9; no DFM/M20 or other frequencies. So the one sonde bookmark should be 403.000 (current 403.002 also works within the decoder range).
 - `docs/audit/openwebrx-bookmarks-draft.json`: ready-to-install bookmarks (sonde, WWV, RWM, NAVTEX, NCDXF, FT8, WSPR dials), only entries marked OK above. Not installed.
 - The SI4732 cannot receive 403 MHz, so the radiosonde adds no preset to the ESP32 firmware.
+
+## EiBi cross-check (2026-12-14)
+Second source: the OpenWebRX server's `eibi.json` (EiBi schedule, file dated 2026-12-13, 8869 rows), compared by script with every VOV, SWBC, TIME, VOLMET and COAST preset (frequency within 0.6 kHz, same station, UTC window).
+- **Now OK (EiBi plus the preset note agree):** VOV 450-460; SWBC 505-507, 509-524 except 500-504 below; TIME 300-311 (BPM 2.5 07:30-01:00, 15 MHz 01:00-09:00, RWM, HLA, WWV 20/25 MHz); VOLMET 600, 601, 602, 604-607, 609-611 (HK x15/x45, Tokyo x10/x40, Kolkata x05, Mumbai x25, Bangkok x10/x40, Singapore x20/x50, Auckland x20, Beijing x15/x45, Guangzhou x00/x30; 8849 kHz exists, so 607 is OK); COAST XSQ 730 and 731, Bangkok Meteo 735 and 736, Vishipel 721 and 723, VN Coast 717 (Ben Thuy 00:50 etc.), HCMC Radio 722 (12:36, 20:30).
+- **Still UNSURE (EiBi disagrees or has no entry):** 502 and 508 Vatican Radio VN 7300/9580 (no Vatican entry on these frequencies, likely off air); 500, 501, 503, 504 "CRI English" 6060/6090/7325/7420 (EiBi lists CRI English only 16:00-18:00 on 6060 and 7420; 6090 and 7325 carry other CRI languages or other stations, so the name/time note of 14:00-18:00 is probably wrong); 720 Vishipel urgent 7903 (no entry).
+- Not in EiBi by nature (ham, beacons, NAVTEX 518/490): unchanged.
+- No firmware value was changed from EiBi alone (rule: 2+ sources).
+
+## OpenWebRX bookmarks
+`docs/audit/openwebrx-bookmarks-draft.json` now holds 128 entries: the 34 from the first pass plus the OK FM VN, VOV, SWBC, time, VOLMET, coast, WEFAX, JS8, PSK31 and SSTV rows. Uncertain rows (CW QRP, RTTY, SSTV 160/30/12 m, Vatican, CRI English, 7903) are left out.
