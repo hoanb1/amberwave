@@ -4,6 +4,14 @@ The user manual is [here](https://github.com/hoanb1/amberwave/blob/main/docs/sou
 
 <!-- towncrier release notes start -->
 
+## 2.41-beta.9 (beta, not fully tested)
+
+Beta. Online update and hoan.uk installer follow the release marked Latest. See [Versions and beta](https://github.com/hoanb1/amberwave/blob/main/docs/source/versions.md).
+
+### Fixed
+
+- V3S Memory list: the slot number sits next to its icon with a clear gap before the frequency.
+
 ## 2.41-beta.8 (beta, not fully tested)
 
 Beta. Online update and hoan.uk installer follow the release marked Latest. See [Versions and beta](https://github.com/hoanb1/amberwave/blob/main/docs/source/versions.md).

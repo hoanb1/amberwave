@@ -4,10 +4,16 @@
 
 | | Version | Online update and hoan.uk installer |
 |---|---|---|
-| 🌐 Latest beta the radio installs online | **v2.41-beta.8** (GitHub "Latest"), **not fully tested** | Yes |
+| 🌐 Latest beta the radio installs online | **v2.41-beta.9** (GitHub "Latest"), **not fully tested** | Yes |
 | ✋ Earlier beta | **v2.40** and older | No, by hand |
 
 The radio's online update and <https://hoan.uk/hardware/amberwave> follow only the release GitHub marks "Latest". Any other release, including a pre-release, is installed **by hand, at your own risk**.
+
+## What 2.41-beta.9 changes
+
+See "2.41-beta.9" in the [changelog](changelog.md):
+
+* Fixed: V3S Memory list slot number next to its icon, clear gap before the frequency.
 
 ## What 2.41-beta.8 changes
 

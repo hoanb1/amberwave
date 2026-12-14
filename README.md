@@ -2,7 +2,7 @@
 
 **Firmware for SI4732 radio receivers on ESP32-S3 and ESP32: FM, AM and SSB, digital-mode decoding and a built-in web page.**
 
-🧪 **All versions are beta** · 🌐 Online update: **v2.41-beta.8** · [Changelog](CHANGELOG.md) · [MIT licence](LICENSE)
+🧪 **All versions are beta** · 🌐 Online update: **v2.41-beta.9** · [Changelog](CHANGELOG.md) · [MIT licence](LICENSE)
 
 [⬇️ **Install**](https://hoan.uk/hardware/amberwave) · [📖 User guide](docs/source/manual.md) · [🔧 Hardware mod](#-hardware-mod-v3s-audio-wire-to-io11) · [⚠️ Cautions](docs/source/cautions.md)
 
@@ -78,10 +78,14 @@ There is no official or stable release yet.
 
 | | Version | How to get it |
 |---|---|---|
-| 🌐 Latest beta the radio installs online | [**v2.41-beta.8**](https://github.com/hoanb1/amberwave/releases/tag/v2.41-beta.8), **not fully tested** | hoan.uk installer, online update |
+| 🌐 Latest beta the radio installs online | [**v2.41-beta.9**](https://github.com/hoanb1/amberwave/releases/tag/v2.41-beta.9), **not fully tested** | hoan.uk installer, online update |
 | ✋ Earlier beta | [**v2.40**](https://github.com/hoanb1/amberwave/releases/tag/v2.40) | By hand (upload or USB) |
 
 The online update and the hoan.uk installer follow only the release GitHub marks **Latest**.
+
+**New in v2.41-beta.9:**
+
+* V3S Memory list: slot number next to its icon, clear gap before the frequency.
 
 **New in v2.41-beta.8:**
 
