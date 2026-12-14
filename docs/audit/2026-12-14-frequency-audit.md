@@ -129,3 +129,11 @@ Second source: the OpenWebRX server's `eibi.json` (EiBi schedule, file dated 202
 
 ## OpenWebRX bookmarks
 `docs/audit/openwebrx-bookmarks-draft.json` now holds 128 entries: the 34 from the first pass plus the OK FM VN, VOV, SWBC, time, VOLMET, coast, WEFAX, JS8, PSK31 and SSTV rows. Uncertain rows (CW QRP, RTTY, SSTV 160/30/12 m, Vatican, CRI English, 7903) are left out.
+
+## Follow-up: remaining UNSURE shortwave rows (web search)
+- 508 Vatican Radio VN 9580: the official Vatican News short-waves page lists Vietnamese 23:15-23:50 UTC on 9580 | 11895 kHz (undated page, https://vaticannews.va/en/short-waves.html), but EiBi has no Vatican entry there. Sources disagree: stays UNSURE, unchanged.
+- 502 Vatican Radio VN 7300: no source found. UNSURE (probably not in use).
+- 500/501/503/504 CRI English: EiBi shows English only 16:00-18:00 on 6060 and 7420 (others carry other CRI languages or domestic services); web search found no 2026 schedule. The note "14:00-18:00" is probably wide, but only one source: UNSURE, unchanged.
+- 720 Vishipel 7903: still no source.
+- eibispace.de itself was not fetched (certificate error); the EiBi data used is the copy on the OpenWebRX server. No RTL-SDR scan was done; the shared SDR is managed by sdr-arbiter and was left alone.
+- No firmware value changed in this follow-up, so no rebuild was needed (last build: V3S and classic passed at the first commit).
