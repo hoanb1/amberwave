@@ -16,5 +16,8 @@ void eibiPageBack();            // hold or the Back row: the station before the 
                                 // the caller returns to the menu
 void eibiPageDraw();
 
+// Memory list right column: "ON AIR", the next "H:MM-H:MM", or "" (false) when EiBi has nothing
+bool eibiMemSchedule(uint32_t freqHz, char *out, size_t size);
+
 #endif
 #endif // EIBI_PAGE_H

@@ -50,6 +50,52 @@ static bool utcNow()
   return(true);
 }
 
+// Schedule text of a memory for the Memory list: "ON AIR" when an EiBi entry on its frequency is on air now,
+// else the next start as "H:MM-H:MM" (no leading zero on the hour), else "" (no entry).
+// EiBi records are in frequency order: binary search, then the run of equal frequencies.
+bool eibiMemSchedule(uint32_t freqHz, char *out, size_t size)
+{
+  static uint32_t cFreq, cMin = 0xFFFFFFFF;
+  static char cText[16];
+  static bool cOk;
+  out[0] = '\0';
+  uint32_t khz = (freqHz + 500) / 1000;
+  if(!khz || khz > 0xFFFF || !eibiAvailable()) return(false);
+  bool clock = utcNow();
+  uint32_t minKey = clock ? (uint32_t)(dow * 1440 + nowMin) : 0xFFFFFFFE;
+  if(khz == cFreq && minKey == cMin) { strlcpy(out, cText, size); return(cOk); }
+
+  size_t lo = 0, hi = eibiCount();
+  StationSchedule e;
+  while(lo < hi)
+  {
+    size_t mid = (lo + hi) / 2;
+    if(!eibiRead(mid, e)) { hi = lo; break; }
+    if(e.freq < khz) lo = mid + 1; else hi = mid;
+  }
+
+  bool air = false, have = false;
+  int best = 0, bestSH = 0, bestSM = 0, bestEH = 0, bestEM = 0;
+  for(size_t i = lo ; i < lo + 40 && eibiRead(i, e) && e.freq == khz ; i++)
+  {
+    if(clock && eibiOnAir(e.days, e.start_h, e.start_m, e.end_h, e.end_m, dow, nowMin)) { air = true; break; }
+    if(e.start_h < 0) continue;
+    int start = e.start_h * 60 + e.start_m;
+    int now = clock ? nowMin : 0;
+    int wait = start >= now ? start - now : start + 1440 - now;   // minutes until its next start
+    if(!have || wait < best) { have = true; best = wait; bestSH = e.start_h; bestSM = e.start_m; bestEH = e.end_h; bestEM = e.end_m; }
+  }
+
+  if(air) strlcpy(cText, "ON AIR", sizeof(cText));
+  else if(have) snprintf(cText, sizeof(cText), "%d:%02d-%d:%02d", bestSH, bestSM, bestEH, bestEM);
+  else cText[0] = '\0';
+  cOk = cText[0];
+  cFreq = khz;
+  cMin = minKey;
+  strlcpy(out, cText, size);
+  return(cOk);
+}
+
 static bool collect(size_t index, const StationSchedule &e, void *)
 {
   if(filterAir && !eibiOnAir(e.days, e.start_h, e.start_m, e.end_h, e.end_m, dow, nowMin)) return(true);
